@@ -1,6 +1,6 @@
 # MasterRed website
 
-Official catalogue for 29 free World of Warcraft: Forever addons.
+Official catalogue for 31 free World of Warcraft: Forever addons.
 
 **Live site:** https://masterred92.github.io/
 
@@ -15,7 +15,7 @@ Official catalogue for 29 free World of Warcraft: Forever addons.
 
 ## Smoke test
 
-Open the live site. Confirm 29 cards appear. Search Windfury, choose Mage (9), choose Economy (5), combine category and class, clear filters, and search for a nonexistent term to test the empty state. Check a narrow mobile viewport, keyboard navigation, and download URLs.
+Open the live site. Confirm 31 cards appear. Search Windfury, choose Mage (9), choose Economy (5), combine category and class, clear filters, and search for a nonexistent term to test the empty state. Check a narrow mobile viewport, keyboard navigation, and download URLs.
 
 ## Brand
 
