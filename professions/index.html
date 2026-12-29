@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoW Forever Profession Calculator | MasterRed</title>
+<meta name="description" content="Estimate skill-ups, crafting materials and costs for WoW Forever. Enter your inventory and realm prices to build a shopping list.">
+<link rel="canonical" href="https://masterred92.github.io/professions/">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/site.css">
+<style>
+main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(2.2rem,5vw,3.6rem)}
+.layout{display:grid;grid-template-columns:minmax(300px, .84fr) minmax(0,1.5fr);gap:20px;align-items:start;margin:30px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{margin-top:5px;min-width:0;padding:8px;font-size:1rem;font-weight:400}
+label{margin-bottom:13px;min-width:0}
+.box h2{font-size:1.45rem;margin:8px 0 18px;overflow-wrap:anywhere}
+small,.note{color:var(--muted);font-size:.85rem;display:block}
+#total{font-size:1.35rem;color:var(--gold);margin:14px 0 6px;display:block}
+#result{min-height:240px}
+.line{display:grid;grid-template-columns:1.5fr .72fr 1fr .6fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;font-size:.88rem}
+.line>*{min-width:0;overflow-wrap:anywhere}
+.line input{margin:0}
+.line b{text-align:right;color:var(--gold)}
+.line.head{color:var(--muted);font-size:.75rem;font-weight:700}
+.line.head span:last-child{text-align:right}
+.line small{font-size:.72rem}
+summary{cursor:pointer;font-weight:650;color:var(--gold);padding:10px 0}
+details{padding:6px 0;border-top:1px solid var(--line)}
+details p{max-width:850px}
+#error{color:#ffbc9f}
+#alternatives button{display:flex;width:100%;justify-content:space-between;text-align:left;gap:8px;margin:6px 0}
+#alternatives span{color:var(--gold);flex-shrink:0}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){.line{grid-template-columns:1.35fr .8fr 1fr .55fr;gap:5px}.line input{padding:5px}.line input::-webkit-inner-spin-button{display:none}.line{font-size:.8rem}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="/" aria-label="MasterRed home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#242428"/><path d="M10 49V13h9l13 18 13-18h9v36h-9V28L32 45 19 28v21z" fill="#DB353A"/><path d="M10 55h44" stroke="#DB353A" stroke-width="2"/></svg><span>MASTER<span class="red">RED</span></span></a><nav aria-label="Main navigation"><a href="/#catalogue">Addons</a><a href="/professions/">Profession planner</a><a href="/#support">Support</a><a href="https://x.com/MasterRed92">X ↗</a></nav></div></header><main class="wrap">
+<div class="kicker">WoW: Forever &nbsp; / &nbsp; Crafting tools</div>
+<h1>Profession planner</h1>
+<p class="muted">Choose a recipe you know. Plan a batch or estimate how many crafts you’ll need for your next skill points.</p>
+<noscript>Enable JavaScript to calculate a plan. <a href="/#catalogue">Browse all addons</a>.</noscript>
+<div id="loading" role="status">Loading recipes…</div>
+<div class="layout" hidden id="layout">
+<section class="box">
+<div class="kicker">01 &nbsp; / &nbsp; Your craft</div>
+<h2>Choose a recipe</h2>
+<label>Profession<select id="prof"></select></label>
+<label>Find by item or material<input id="search" type="search" placeholder="Gloves, leather…" autocomplete="off"></label>
+<label>Recipe<select id="recipe"></select></label>
+<label>Plan by<select id="mode"><option value="qty">Number of crafts</option><option value="skill">Profession skill</option></select></label>
+<label id="batch">Crafts<input id="qty" type="number" min="1" max="999" value="1" required></label>
+<div class="pair" id="levels" hidden><label>Current skill<input id="start" type="number" min="1" max="299" value="140" required></label><label>Target skill<input id="end" type="number" min="2" max="300" value="150" required></label></div>
+<div class="note" id="thresholds"></div>
+<p role="alert" id="error"></p>
+<button id="reset">Reset planner</button>
+</section>
+<section class="box" id="result">
+<div class="kicker">02 &nbsp; / &nbsp; Shopping list</div>
+<h2 id="title"></h2>
+<div id="validPlan">
+<p class="note">Enter what you have and adjust unit prices in copper. Defaults use vendor prices or a US Horde snapshot from 27 Nov 2026. Check your realm before buying.</p>
+<div class="line head"><span>Material</span><span>Owned</span><span>Each (c)</span><span>Buy</span></div>
+<div id="rows"></div>
+<strong id="total" role="status"></strong>
+<div class="hero-actions"><button class="primary" id="copy">Copy list</button><button id="share">Copy recipe link</button></div>
+<small id="copied" role="status"></small><textarea id="manual" aria-label="Select and copy" hidden readonly></textarea>
+<small>Recipe links include your batch or skill goal. Inventory and price edits stay in this tab.</small>
+</div>
+<div id="alternatives"></div>
+</section></div>
+<details><summary>How are skill-ups estimated?</summary><p>The estimate follows DEB’s model for a single recipe. Before yellow, it assumes one craft per point. From yellow to grey, the chance drops linearly. We add the expected crafts for each point and round the batch up once. Actual results vary. Check your training, tools and skill cap in game. Compare alternatives only if you know those recipes.</p></details>
+<details><summary>Where do prices and recipes come from?</summary><p>Recipe data comes from <a href="https://github.com/masterred92/DwarfExplorersBible/blob/main/Data.lua">Dwarf Explorer’s Bible</a>, Forever build 1.60.1.71427. The lower known vendor or <a href="https://github.com/masterred92/DwarfExplorersBible/blob/main/BaselinePrices.lua">historical market price</a> is used. A blank price means unknown. Totals cover missing materials only. Alternative comparisons use default prices for all materials. 100 copper equals 1 silver and 100 silver equals 1 gold. <a href="DEB-LICENSE.txt">Data licence</a></p></details>
+<section class="guide"><div><div class="kicker">In-game companion</div><h2>Let your alts help.</h2><p>Open each character’s professions and bank, then use <code>/deb needs</code> to track one craft while you play.</p></div><div><a class="primary" href="https://www.curseforge.com/wow/addons/dwarf-explorers-bible">Get Dwarf Explorer’s Bible ↗</a></div></section>
+</main><footer><div class="wrap"><a href="/#catalogue">All addons</a> &nbsp; · &nbsp; <a href="/#support">Support MasterRed</a> &nbsp; · &nbsp; Free to use. No account or tracking scripts.</div></footer>
+<script src="planner.js"></script></body></html>
