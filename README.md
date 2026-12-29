@@ -31,4 +31,4 @@ To update, run `python3 build-recipes.py /path/to/DwarfExplorersBible` against a
 
 Run `node test-planner.cjs` to check the data, example, skill limits and cost logic. Browser smoke test: increase the homepage glove batch to two, follow the planner link and confirm 28 Medium Leather and 8 Fine Thread. Enter 12 owned leather. Change to skill 140–150 and check the estimate of 11 crafts. A goal of 171 should be rejected. Verify copied links omit inventory and price overrides.
 
-Support links remain non-financial until the public sponsor profile is confirmed.
+The homepage and profession planner link to [MasterRed on GitHub Sponsors](https://github.com/sponsors/masterred92). Sponsorship is optional and all tools remain free.
