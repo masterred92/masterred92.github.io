@@ -107,3 +107,13 @@ code{color:var(--gold);min-width:134px;font-size:.9rem}
 .addon{border-top:1px solid var(--line)}
 .addon[data-featured="1"]{border-top:2px solid var(--red)}
 @media(max-width:820px){.intro,.guide{grid-template-columns:minmax(0,1fr);gap:28px}.hero,.guide{padding-block:32px}.nav{padding-block:13px;gap:10px}.commands div{flex-wrap:wrap}.box{padding:18px}nav{gap:12px}nav a{font-size:.83rem}}
+
+.upcoming{margin-bottom:48px}
+.upcoming h2{margin-bottom:18px}
+.upcoming-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:24px;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--red);border-radius:10px;min-width:0}
+.upcoming-card h3{font-size:1.6rem;line-height:1.25;margin:12px 0 4px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.upcoming-card p{color:var(--muted)}
+.upcoming-card .upcoming-tagline{color:var(--gold);font-weight:900;letter-spacing:.04em}
+.upcoming-card .upcoming-note{font-size:.85rem;margin-bottom:0}
+@media(max-width:820px){.upcoming{margin-bottom:36px}.upcoming-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}}
+.upcoming-card .links a{gap:5px}
