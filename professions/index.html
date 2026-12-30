@@ -3,8 +3,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WoW Forever Profession Calculator | MasterRed</title>
 <meta name="description" content="Estimate skill-ups, crafting materials and costs for WoW Forever. Enter your inventory and realm prices to build a shopping list.">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://masterred92.github.io/professions/">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WoW Forever Profession Calculator | MasterRed">
+<meta property="og:description" content="Estimate skill-ups, crafting materials and costs for WoW Forever. Enter your inventory and realm prices to build a shopping list.">
+<meta property="og:url" content="https://masterred92.github.io/professions/">
+<meta property="og:image" content="https://masterred92.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="MasterRed — Play smarter. Know more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://masterred92.github.io/og-image.png">
+<meta name="twitter:title" content="WoW Forever Profession Calculator | MasterRed">
+<meta name="twitter:description" content="Estimate skill-ups, crafting materials and costs for WoW Forever.">
+<link rel="stylesheet" href="/site.css">
 <style>
 main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(2.2rem,5vw,3.6rem)}
 .layout{display:grid;grid-template-columns:minmax(300px, .84fr) minmax(0,1.5fr);gap:20px;align-items:start;margin:30px 0}
@@ -35,7 +50,8 @@ details p{max-width:850px}
 @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:500px){.line{grid-template-columns:1.35fr .8fr 1fr .55fr;gap:5px}.line input{padding:5px}.line input::-webkit-inner-spin-button{display:none}.line{font-size:.8rem}}
 </style></head><body>
-<header><div class="wrap nav"><a class="brand" href="/" aria-label="MasterRed home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#242428"/><path d="M10 49V13h9l13 18 13-18h9v36h-9V28L32 45 19 28v21z" fill="#DB353A"/><path d="M10 55h44" stroke="#DB353A" stroke-width="2"/></svg><span>MASTER<span class="red">RED</span></span></a><nav aria-label="Main navigation"><a href="/#catalogue">Addons</a><a href="/professions/">Profession planner</a><a href="/#support">Support</a><a href="https://x.com/MasterRed92">X ↗</a></nav></div></header><main class="wrap">
+<a class="skip" href="#planner">Skip to profession planner</a>
+<header><div class="wrap nav"><a class="brand" href="/" aria-label="MasterRed home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#242428"/><path d="M10 49V13h9l13 18 13-18h9v36h-9V28L32 45 19 28v21z" fill="#DB353A"/><path d="M10 55h44" stroke="#DB353A" stroke-width="2"/></svg><span>MASTER<span class="red">RED</span></span></a><nav aria-label="Main navigation"><a href="/#catalogue">Addons</a><a href="/professions/">Profession planner</a><a href="/legacy/">Legacy Points</a><a href="/#support">Support</a><a href="https://x.com/MasterRed92">X ↗</a></nav></div></header><main class="wrap" id="planner">
 <div class="kicker">WoW: Forever &nbsp; / &nbsp; Crafting tools</div>
 <h1>Profession planner</h1>
 <p class="muted">Choose a recipe you know. Plan a batch or estimate how many crafts you’ll need for your next skill points.</p>
@@ -78,5 +94,6 @@ details p{max-width:850px}
 <details><summary>How are skill-ups estimated?</summary><p>The estimate follows DEB’s model for a single recipe. Before yellow, it assumes one craft per point. From yellow to grey, the chance drops linearly. We add the expected crafts for each point and round the batch up once. Actual results vary. Check your training, tools and skill cap in game. Compare alternatives only if you know those recipes.</p></details>
 <details><summary>Where do prices and recipes come from?</summary><p>Recipe data comes from <a href="https://github.com/masterred92/DwarfExplorersBible/blob/main/Data.lua">Dwarf Explorer’s Bible</a>, Forever build 1.60.1.71427. Vendor prices also come from that data. Default market prices are the lowest buyout on the selected Normal auction house, refreshed from <a href="https://umbralmarket.com/forever">Umbral Market</a>. The lower known vendor or market price is used. A blank price means unknown. Totals cover missing materials only. Alternative comparisons use default prices for the selected market. Price data belongs to its source and is separate from the MIT-licensed DEB data. 100 copper equals 1 silver and 100 silver equals 1 gold. <a href="DEB-LICENSE.txt">DEB data licence</a>. <a href="https://umbralmarket.com/forever">Data by Umbral Market</a></p></details>
 <section class="guide"><div><div class="kicker">In-game companion</div><h2>Let your alts help.</h2><p>Open each character’s professions and bank, then use <code>/deb needs</code> to track one craft while you play.</p></div><div><a class="primary" href="https://www.curseforge.com/wow/addons/dwarf-explorers-bible">Get Dwarf Explorer’s Bible ↗</a></div></section>
+<p class="muted">Independent project. MasterRed is unaffiliated with Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries.</p>
 </main><footer><div class="wrap"><a href="/#catalogue">All addons</a> &nbsp; · &nbsp; <a href="https://github.com/sponsors/masterred92">Sponsor MasterRed on GitHub ↗</a> &nbsp; · &nbsp; Free to use. No account or tracking scripts.</div></footer>
 <script src="planner.js"></script></body></html>

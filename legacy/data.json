@@ -1,0 +1,1012 @@
+{
+  "build": "1.60.1.71619",
+  "product": "WoW: Forever",
+  "spendCap": 16,
+  "challengeCount": 65,
+  "perkCount": 21,
+  "categories": [
+    {
+      "id": "Classes",
+      "name": "Classes",
+      "count": 27
+    },
+    {
+      "id": "Tradeskills",
+      "name": "Tradeskills",
+      "count": 18
+    },
+    {
+      "id": "Adventure",
+      "name": "Adventure",
+      "count": 2
+    },
+    {
+      "id": "Dungeons",
+      "name": "Dungeons",
+      "count": 3
+    },
+    {
+      "id": "Raids",
+      "name": "Raids",
+      "count": 3
+    },
+    {
+      "id": "PvP",
+      "name": "PvP",
+      "count": 12
+    }
+  ],
+  "challenges": [
+    {
+      "id": 61499,
+      "title": "Novice Warrior",
+      "category": "Classes",
+      "group": "Warrior",
+      "requirement": "Reach Level 25 for the first time on a Warrior",
+      "points": 1
+    },
+    {
+      "id": 61500,
+      "title": "Experienced Warrior",
+      "category": "Classes",
+      "group": "Warrior",
+      "requirement": "Reach Level 45 for the first time on a Warrior",
+      "points": 1
+    },
+    {
+      "id": 61501,
+      "title": "Master Warrior",
+      "category": "Classes",
+      "group": "Warrior",
+      "requirement": "Reach Level 60 for the first time on a Warrior",
+      "points": 1
+    },
+    {
+      "id": 61997,
+      "title": "Novice Paladin",
+      "category": "Classes",
+      "group": "Paladin",
+      "requirement": "Reach Level 25 for the first time on a Paladin",
+      "points": 1
+    },
+    {
+      "id": 61998,
+      "title": "Experienced Paladin",
+      "category": "Classes",
+      "group": "Paladin",
+      "requirement": "Reach Level 45 for the first time on a Paladin",
+      "points": 1
+    },
+    {
+      "id": 61999,
+      "title": "Master Paladin",
+      "category": "Classes",
+      "group": "Paladin",
+      "requirement": "Reach Level 60 for the first time on a Paladin",
+      "points": 1
+    },
+    {
+      "id": 61989,
+      "title": "Novice Hunter",
+      "category": "Classes",
+      "group": "Hunter",
+      "requirement": "Reach Level 25 for the first time on a Hunter",
+      "points": 1
+    },
+    {
+      "id": 61992,
+      "title": "Experienced Hunter",
+      "category": "Classes",
+      "group": "Hunter",
+      "requirement": "Reach Level 45 for the first time on a Hunter",
+      "points": 1
+    },
+    {
+      "id": 61993,
+      "title": "Master Hunter",
+      "category": "Classes",
+      "group": "Hunter",
+      "requirement": "Reach Level 60 for the first time on a Hunter",
+      "points": 1
+    },
+    {
+      "id": 62003,
+      "title": "Novice Rogue",
+      "category": "Classes",
+      "group": "Rogue",
+      "requirement": "Reach Level 25 for the first time on a Rogue",
+      "points": 1
+    },
+    {
+      "id": 62004,
+      "title": "Experienced Rogue",
+      "category": "Classes",
+      "group": "Rogue",
+      "requirement": "Reach Level 45 for the first time on a Rogue",
+      "points": 1
+    },
+    {
+      "id": 62005,
+      "title": "Master Rogue",
+      "category": "Classes",
+      "group": "Rogue",
+      "requirement": "Reach Level 60 for the first time on a Rogue",
+      "points": 1
+    },
+    {
+      "id": 62000,
+      "title": "Novice Priest",
+      "category": "Classes",
+      "group": "Priest",
+      "requirement": "Reach Level 25 for the first time on a Priest",
+      "points": 1
+    },
+    {
+      "id": 62001,
+      "title": "Experienced Priest",
+      "category": "Classes",
+      "group": "Priest",
+      "requirement": "Reach Level 45 for the first time on a Priest",
+      "points": 1
+    },
+    {
+      "id": 62002,
+      "title": "Master Priest",
+      "category": "Classes",
+      "group": "Priest",
+      "requirement": "Reach Level 60 for the first time on a Priest",
+      "points": 1
+    },
+    {
+      "id": 62006,
+      "title": "Novice Shaman",
+      "category": "Classes",
+      "group": "Shaman",
+      "requirement": "Reach Level 25 for the first time on a Shaman",
+      "points": 1
+    },
+    {
+      "id": 62007,
+      "title": "Experienced Shaman",
+      "category": "Classes",
+      "group": "Shaman",
+      "requirement": "Reach Level 45 for the first time on a Shaman",
+      "points": 1
+    },
+    {
+      "id": 62008,
+      "title": "Master Shaman",
+      "category": "Classes",
+      "group": "Shaman",
+      "requirement": "Reach Level 60 for the first time on a Shaman",
+      "points": 1
+    },
+    {
+      "id": 61994,
+      "title": "Novice Mage",
+      "category": "Classes",
+      "group": "Mage",
+      "requirement": "Reach Level 25 for the first time on a Mage",
+      "points": 1
+    },
+    {
+      "id": 61995,
+      "title": "Experienced Mage",
+      "category": "Classes",
+      "group": "Mage",
+      "requirement": "Reach Level 45 for the first time on a Mage",
+      "points": 1
+    },
+    {
+      "id": 61996,
+      "title": "Master Mage",
+      "category": "Classes",
+      "group": "Mage",
+      "requirement": "Reach Level 60 for the first time on a Mage",
+      "points": 1
+    },
+    {
+      "id": 62009,
+      "title": "Novice Warlock",
+      "category": "Classes",
+      "group": "Warlock",
+      "requirement": "Reach Level 25 for the first time on a Warlock",
+      "points": 1
+    },
+    {
+      "id": 62010,
+      "title": "Experienced Warlock",
+      "category": "Classes",
+      "group": "Warlock",
+      "requirement": "Reach Level 45 for the first time on a Warlock",
+      "points": 1
+    },
+    {
+      "id": 62011,
+      "title": "Master Warlock",
+      "category": "Classes",
+      "group": "Warlock",
+      "requirement": "Reach Level 60 for the first time on a Warlock",
+      "points": 1
+    },
+    {
+      "id": 61502,
+      "title": "Novice Druid",
+      "category": "Classes",
+      "group": "Druid",
+      "requirement": "Reach Level 25 for the first time on a Druid",
+      "points": 1
+    },
+    {
+      "id": 61503,
+      "title": "Experienced Druid",
+      "category": "Classes",
+      "group": "Druid",
+      "requirement": "Reach Level 45 for the first time on a Druid",
+      "points": 1
+    },
+    {
+      "id": 61504,
+      "title": "Master Druid",
+      "category": "Classes",
+      "group": "Druid",
+      "requirement": "Reach Level 60 for the first time on a Druid",
+      "points": 1
+    },
+    {
+      "id": 62012,
+      "title": "Journeyman Alchemist",
+      "category": "Tradeskills",
+      "group": "Alchemy",
+      "requirement": "Reach 150 skill in Alchemy",
+      "points": 1
+    },
+    {
+      "id": 62013,
+      "title": "Expert Alchemist",
+      "category": "Tradeskills",
+      "group": "Alchemy",
+      "requirement": "Reach 225 skill in Alchemy",
+      "points": 1
+    },
+    {
+      "id": 62014,
+      "title": "Artisan Alchemist",
+      "category": "Tradeskills",
+      "group": "Alchemy",
+      "requirement": "Reach 300 skill in Alchemy",
+      "points": 1
+    },
+    {
+      "id": 62015,
+      "title": "Journeyman Blacksmith",
+      "category": "Tradeskills",
+      "group": "Blacksmithing",
+      "requirement": "Reach 150 skill in Blacksmithing",
+      "points": 1
+    },
+    {
+      "id": 62016,
+      "title": "Expert Blacksmith",
+      "category": "Tradeskills",
+      "group": "Blacksmithing",
+      "requirement": "Reach 225 skill in Blacksmithing",
+      "points": 1
+    },
+    {
+      "id": 62017,
+      "title": "Artisan Blacksmith",
+      "category": "Tradeskills",
+      "group": "Blacksmithing",
+      "requirement": "Reach 300 skill in Blacksmithing",
+      "points": 1
+    },
+    {
+      "id": 62018,
+      "title": "Journeyman Enchanter",
+      "category": "Tradeskills",
+      "group": "Enchanting",
+      "requirement": "Reach 150 skill in Enchanting",
+      "points": 1
+    },
+    {
+      "id": 62019,
+      "title": "Expert Enchanter",
+      "category": "Tradeskills",
+      "group": "Enchanting",
+      "requirement": "Reach 225 skill in Enchanting",
+      "points": 1
+    },
+    {
+      "id": 62020,
+      "title": "Artisan Enchanter",
+      "category": "Tradeskills",
+      "group": "Enchanting",
+      "requirement": "Reach 300 skill in Enchanting",
+      "points": 1
+    },
+    {
+      "id": 62021,
+      "title": "Journeyman Engineer",
+      "category": "Tradeskills",
+      "group": "Engineering",
+      "requirement": "Reach 150 skill in Engineering",
+      "points": 1
+    },
+    {
+      "id": 62022,
+      "title": "Expert Engineer",
+      "category": "Tradeskills",
+      "group": "Engineering",
+      "requirement": "Reach 225 skill in Engineering",
+      "points": 1
+    },
+    {
+      "id": 62023,
+      "title": "Artisan Engineer",
+      "category": "Tradeskills",
+      "group": "Engineering",
+      "requirement": "Reach 300 skill in Engineering",
+      "points": 1
+    },
+    {
+      "id": 62024,
+      "title": "Journeyman Leatherworker",
+      "category": "Tradeskills",
+      "group": "Leatherworking",
+      "requirement": "Reach 150 skill in Leatherworking",
+      "points": 1
+    },
+    {
+      "id": 62025,
+      "title": "Expert Leatherworker",
+      "category": "Tradeskills",
+      "group": "Leatherworking",
+      "requirement": "Reach 225 skill in Leatherworking",
+      "points": 1
+    },
+    {
+      "id": 62026,
+      "title": "Artisan Leatherworker",
+      "category": "Tradeskills",
+      "group": "Leatherworking",
+      "requirement": "Reach 300 skill in Leatherworking",
+      "points": 1
+    },
+    {
+      "id": 62028,
+      "title": "Journeyman Tailor",
+      "category": "Tradeskills",
+      "group": "Tailoring",
+      "requirement": "Reach 150 skill in Tailoring",
+      "points": 1
+    },
+    {
+      "id": 62029,
+      "title": "Expert Tailor",
+      "category": "Tradeskills",
+      "group": "Tailoring",
+      "requirement": "Reach 225 skill in Tailoring",
+      "points": 1
+    },
+    {
+      "id": 62030,
+      "title": "Artisan Tailor",
+      "category": "Tradeskills",
+      "group": "Tailoring",
+      "requirement": "Reach 300 skill in Tailoring",
+      "points": 1
+    },
+    {
+      "id": 62382,
+      "title": "Explorer",
+      "category": "Adventure",
+      "group": null,
+      "requirement": "Have a character with the Explore Azeroth achievement.",
+      "points": 1
+    },
+    {
+      "id": 62054,
+      "title": "Lord Valthalak Laid to Rest",
+      "category": "Adventure",
+      "group": null,
+      "requirement": "Complete the questline beginning with an Earnest Proposition, and ending with Saving the Best for Last.",
+      "points": 1
+    },
+    {
+      "id": 62031,
+      "title": "Novice Spelunker",
+      "category": "Dungeons",
+      "group": null,
+      "requirement": "Complete the Ruins of Loradaeron and Excavation: Wetlands dungeons.",
+      "points": 1
+    },
+    {
+      "id": 62032,
+      "title": "Experienced Spelunker",
+      "category": "Dungeons",
+      "group": null,
+      "requirement": "Complete the City of Dalaran, Drowned City, and Krol'Dok Stronghold dungeons.",
+      "points": 1
+    },
+    {
+      "id": 62033,
+      "title": "Master Spelunker",
+      "category": "Dungeons",
+      "group": null,
+      "requirement": "Complete the Alcaz Island, Timbermaw Hold, and Shaper's Terrace dungeons.",
+      "points": 1
+    },
+    {
+      "id": 684,
+      "title": "Conqueror of the Lair",
+      "category": "Raids",
+      "group": null,
+      "requirement": "Complete Onyxia's Lair.",
+      "points": 1
+    },
+    {
+      "id": 62034,
+      "title": "Conqueror of the Wilds",
+      "category": "Raids",
+      "group": null,
+      "requirement": "Complete the Hyjal Summit raid.",
+      "points": 1
+    },
+    {
+      "id": 62035,
+      "title": "Conqueror of the Deeps",
+      "category": "Raids",
+      "group": null,
+      "requirement": "Complete the Barrow Deeps raid.",
+      "points": 1
+    },
+    {
+      "id": 62041,
+      "title": "Rank 3",
+      "category": "PvP",
+      "group": "Ranks",
+      "requirement": "Reach the rank of Sergeant in the Player vs. Player Honor System.",
+      "points": 1
+    },
+    {
+      "id": 62042,
+      "title": "Rank 7",
+      "category": "PvP",
+      "group": "Ranks",
+      "requirement": "Reach the rank of Knight-Lieutenant or Blood Guard in the Player vs. Player Honor System.",
+      "points": 1
+    },
+    {
+      "id": 62043,
+      "title": "Rank 10",
+      "category": "PvP",
+      "group": "Ranks",
+      "requirement": "Reach the rank of Commander or Champion in the Player vs. Player Honor System.",
+      "points": 1
+    },
+    {
+      "id": 62044,
+      "title": "Rank 13",
+      "category": "PvP",
+      "group": "Ranks",
+      "requirement": "Reach the rank of Field Marshal or Warlord in the Player vs. Player Honor System.",
+      "points": 1
+    },
+    {
+      "id": 62045,
+      "title": "Rank 14",
+      "category": "PvP",
+      "group": "Ranks",
+      "requirement": "Reach the rank of Grand Marshal or High Warlord in the Player vs. Player Honor System.",
+      "points": 1
+    },
+    {
+      "id": 62046,
+      "title": "Master of Alterac Valley",
+      "category": "PvP",
+      "group": "Reputations",
+      "requirement": "Reach exalted reputation with the Frostwolf Clan or Stormpike Guard.",
+      "points": 1
+    },
+    {
+      "id": 62047,
+      "title": "Master of Arathi Basin",
+      "category": "PvP",
+      "group": "Reputations",
+      "requirement": "Reach exalted reputation with the Defilers or League of Arathor.",
+      "points": 1
+    },
+    {
+      "id": 62048,
+      "title": "Master of Warsong Gulch",
+      "category": "PvP",
+      "group": "Reputations",
+      "requirement": "Reach exalted reputation with the Warsong Outriders or Silverwing Sentinels.",
+      "points": 1
+    },
+    {
+      "id": 62049,
+      "title": "Master of Darkspear Islands",
+      "category": "PvP",
+      "group": "Reputations",
+      "requirement": "Reach exalted reputation with the horde or alliance faction at the Southseas Archipelago battleground.",
+      "points": 1
+    },
+    {
+      "id": 63340,
+      "title": "Field of Honor: Week 4",
+      "category": "PvP",
+      "group": "Season Journey",
+      "requirement": "Complete Week 4 of the Field of Honor Journey.",
+      "points": 1
+    },
+    {
+      "id": 63341,
+      "title": "Field of Honor: Week 7",
+      "category": "PvP",
+      "group": "Season Journey",
+      "requirement": "Complete Week 7 of the Field of Honor Journey.",
+      "points": 1
+    },
+    {
+      "id": 63342,
+      "title": "Field of Honor: Week 10",
+      "category": "PvP",
+      "group": "Season Journey",
+      "requirement": "Complete Week 10 of the Field of Honor Journey.",
+      "points": 1
+    }
+  ],
+  "trees": [
+    {
+      "id": "1187",
+      "name": "Professions",
+      "nodes": [
+        {
+          "id": "110289",
+          "name": "Master Chef",
+          "maxRanks": 5,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 850,
+          "col": 3300,
+          "ranks": [
+            "Your cooking recipes have a 10% chance to create an extra result.",
+            "Your cooking recipes have a 20% chance to create an extra result.",
+            "Your cooking recipes have a 30% chance to create an extra result.",
+            "Your cooking recipes have a 40% chance to create an extra result.",
+            "Your cooking recipes have a 50% chance to create an extra result."
+          ]
+        },
+        {
+          "id": "110290",
+          "name": "Working Overtime",
+          "maxRanks": 5,
+          "gate": 0,
+          "requires": null,
+          "placeholder": false,
+          "row": 1750,
+          "col": 2400,
+          "ranks": [
+            "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 4%.",
+            "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 8%.",
+            "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 12%.",
+            "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 16%.",
+            "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 20%."
+          ]
+        },
+        {
+          "id": "110286",
+          "name": "Bartering",
+          "maxRanks": 2,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 1750,
+          "col": 3300,
+          "ranks": [
+            "Reduces the gold price of items from all vendors by 5%.",
+            "Reduces the gold price of items from all vendors by 10%."
+          ]
+        },
+        {
+          "id": "110284",
+          "name": "Dedicated Study",
+          "maxRanks": 1,
+          "gate": 10,
+          "requires": "110286",
+          "placeholder": false,
+          "row": 1750,
+          "col": 4200,
+          "ranks": [
+            "Increases your skill by 1 in your lowest tradeskill among your Primary and Secondary tradeskills. If you have already reached 300 skill in your two current Primary Tradeskills and all three Secondary Tradeskills, you will gain 2 to 4 of a random Elemental Essence."
+          ]
+        },
+        {
+          "id": "110291",
+          "name": "Bountiful Harvest",
+          "maxRanks": 5,
+          "gate": 0,
+          "requires": null,
+          "placeholder": false,
+          "row": 2650,
+          "col": 2400,
+          "ranks": [
+            "You are 20% more likely to discover Scarce materials from Mining, Herbalism, and Skinning.",
+            "You are 40% more likely to discover Scarce materials from Mining, Herbalism, and Skinning.",
+            "You are 60% more likely to discover Scarce materials from Mining, Herbalism, and Skinning.",
+            "You are 80% more likely to discover Scarce materials from Mining, Herbalism, and Skinning.",
+            "You are 100% more likely to discover Scarce materials from Mining, Herbalism, and Skinning."
+          ]
+        },
+        {
+          "id": "110292",
+          "name": "Performance Bonus",
+          "maxRanks": 3,
+          "gate": 5,
+          "requires": "110291",
+          "placeholder": false,
+          "row": 2650,
+          "col": 3300,
+          "ranks": [
+            "You have a 5% chance to receive 100% increased Merchant's Favor when you turn in a crate to the Azeroth Commerce Authority or Durotar Supply and Logistics.",
+            "You have a 10% chance to receive 100% increased Merchant's Favor when you turn in a crate to the Azeroth Commerce Authority or Durotar Supply and Logistics.",
+            "You have a 15% chance to receive 100% increased Merchant's Favor when you turn in a crate to the Azeroth Commerce Authority or Durotar Supply and Logistics."
+          ]
+        },
+        {
+          "id": "113508",
+          "name": "To be added in a future update",
+          "maxRanks": 0,
+          "gate": 0,
+          "requires": null,
+          "placeholder": true,
+          "row": 2650,
+          "col": 4200,
+          "text": "To be added in a future update."
+        },
+        {
+          "id": "113506",
+          "name": "To be added in a future update",
+          "maxRanks": 0,
+          "gate": 0,
+          "requires": null,
+          "placeholder": true,
+          "row": 2650,
+          "col": 5100,
+          "text": "To be added in a future update."
+        },
+        {
+          "id": "110293",
+          "name": "Luremaster",
+          "maxRanks": 2,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 3550,
+          "col": 3300,
+          "ranks": [
+            "While fishing with a Lure active, you have a 25% chance to catch an extra fish.",
+            "While fishing with a Lure active, you have a 50% chance to catch an extra fish."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1188",
+      "name": "Adventure",
+      "nodes": [
+        {
+          "id": "110305",
+          "name": "High Alert",
+          "maxRanks": 2,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 850,
+          "col": 3300,
+          "ranks": [
+            "Increases your ability to detect nearby targets with Stealth as if your level were increased by 1. Ineffective in Battlegrounds.",
+            "Increases your ability to detect nearby targets with Stealth as if your level were increased by 2. Ineffective in Battlegrounds."
+          ]
+        },
+        {
+          "id": "110301",
+          "name": "Well Rested",
+          "maxRanks": 5,
+          "gate": 0,
+          "requires": null,
+          "placeholder": false,
+          "row": 1750,
+          "col": 2400,
+          "ranks": [
+            "Your rested experience accumulates 4% faster and your rested experience cap is increased by 4%.",
+            "Your rested experience accumulates 8% faster and your rested experience cap is increased by 8%.",
+            "Your rested experience accumulates 12% faster and your rested experience cap is increased by 12%.",
+            "Your rested experience accumulates 16% faster and your rested experience cap is increased by 16%.",
+            "Your rested experience accumulates 20% faster and your rested experience cap is increased by 20%."
+          ]
+        },
+        {
+          "id": "110298",
+          "name": "Talented",
+          "maxRanks": 1,
+          "gate": 5,
+          "requires": "110301",
+          "placeholder": false,
+          "row": 1750,
+          "col": 3300,
+          "choice": true,
+          "choices": [
+            {
+              "entry": "136852",
+              "startLevel": 9,
+              "text": "You gain talent points every level starting at level 9 instead of starting at level 10, but you still may not have more than 51 total talent points."
+            },
+            {
+              "entry": "137374",
+              "startLevel": 8,
+              "text": "You gain talent points every level starting at level 8 instead of starting at level 10, but you still may not have more than 51 total talent points."
+            },
+            {
+              "entry": "137373",
+              "startLevel": 7,
+              "text": "You gain talent points every level starting at level 7 instead of starting at level 10, but you still may not have more than 51 total talent points."
+            },
+            {
+              "entry": "137372",
+              "startLevel": 6,
+              "text": "You gain talent points every level starting at level 6 instead of starting at level 10, but you still may not have more than 51 total talent points."
+            },
+            {
+              "entry": "137371",
+              "startLevel": 5,
+              "text": "You gain talent points every level starting at level 5 instead of starting at level 10, but you still may not have more than 51 total talent points."
+            }
+          ],
+          "text": "Choose one starting level for talent points. This is one perk with five choices."
+        },
+        {
+          "id": "113511",
+          "name": "To be added in a future update",
+          "maxRanks": 0,
+          "gate": 0,
+          "requires": null,
+          "placeholder": true,
+          "row": 1750,
+          "col": 4200,
+          "text": "To be added in a future update."
+        },
+        {
+          "id": "113510",
+          "name": "To be added in a future update",
+          "maxRanks": 0,
+          "gate": 0,
+          "requires": null,
+          "placeholder": true,
+          "row": 1750,
+          "col": 5100,
+          "text": "To be added in a future update."
+        },
+        {
+          "id": "110296",
+          "name": "Thrill of Adventure",
+          "maxRanks": 5,
+          "gate": 0,
+          "requires": null,
+          "placeholder": false,
+          "row": 2650,
+          "col": 2400,
+          "ranks": [
+            "You gain 1% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds.",
+            "You gain 2% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds.",
+            "You gain 3% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds.",
+            "You gain 4% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds.",
+            "You gain 5% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds."
+          ]
+        },
+        {
+          "id": "110304",
+          "name": "Field Guide",
+          "maxRanks": 3,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 2650,
+          "col": 3300,
+          "ranks": [
+            "Reduces your cooldown on adding Camp features by 8%.",
+            "Reduces your cooldown on adding Camp features by 17%.",
+            "Reduces your cooldown on adding Camp features by 25%."
+          ]
+        },
+        {
+          "id": "110300",
+          "name": "Frequent Flier",
+          "maxRanks": 1,
+          "gate": 10,
+          "requires": "110304",
+          "placeholder": false,
+          "row": 2650,
+          "col": 4200,
+          "ranks": [
+            "You receive a 50% discount on all flight paths, and your flight path mount flies 20% faster."
+          ]
+        },
+        {
+          "id": "110303",
+          "name": "Field Medicine",
+          "maxRanks": 2,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 3550,
+          "col": 3300,
+          "ranks": [
+            "Reduces the duration of the Recently Bandaged effect by 5 sec when you use a bandage. Ineffective in dungeons, raids, and battlegrounds.",
+            "Reduces the duration of the Recently Bandaged effect by 10 sec when you use a bandage. Ineffective in dungeons, raids, and battlegrounds."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1189",
+      "name": "Resourcefulness",
+      "nodes": [
+        {
+          "id": "110319",
+          "name": "For Great Honor",
+          "maxRanks": 5,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 850,
+          "col": 3300,
+          "ranks": [
+            "Increases Honor Points gained by 2%.",
+            "Increases Honor Points gained by 4%.",
+            "Increases Honor Points gained by 6%.",
+            "Increases Honor Points gained by 8%.",
+            "Increases Honor Points gained by 10%."
+          ]
+        },
+        {
+          "id": "110313",
+          "name": "Gourmand",
+          "maxRanks": 3,
+          "gate": 0,
+          "requires": null,
+          "placeholder": false,
+          "row": 1750,
+          "col": 2400,
+          "ranks": [
+            "Increases the duration of beneficial effects from eating food by 33%.",
+            "Increases the duration of beneficial effects from eating food by 67%.",
+            "Increases the duration of beneficial effects from eating food by 100%."
+          ]
+        },
+        {
+          "id": "110316",
+          "name": "Permanence",
+          "maxRanks": 2,
+          "gate": 5,
+          "requires": "110313",
+          "placeholder": false,
+          "row": 1750,
+          "col": 3300,
+          "ranks": [
+            "Your class abilities which grant long-duration stat or attribute benefits to all party or raid members last 50% longer, and the benefits you gain from resting at a camp last 50% longer.",
+            "Your class abilities which grant long-duration stat or attribute benefits to all party or raid members last 100% longer, and the benefits you gain from resting at a camp last 100% longer."
+          ]
+        },
+        {
+          "id": "113513",
+          "name": "To be added in a future update",
+          "maxRanks": 0,
+          "gate": 0,
+          "requires": null,
+          "placeholder": true,
+          "row": 1750,
+          "col": 4200,
+          "text": "To be added in a future update."
+        },
+        {
+          "id": "113512",
+          "name": "To be added in a future update",
+          "maxRanks": 0,
+          "gate": 0,
+          "requires": null,
+          "placeholder": true,
+          "row": 1750,
+          "col": 5100,
+          "text": "To be added in a future update."
+        },
+        {
+          "id": "110315",
+          "name": "The Quick and the Dead",
+          "maxRanks": 2,
+          "gate": 0,
+          "requires": null,
+          "placeholder": false,
+          "row": 2650,
+          "col": 2400,
+          "ranks": [
+            "Increases movement speed while dead by 5% and your helpful spells and abilities cost no resources for 1 min after being resurrected or until you enter combat.",
+            "Increases movement speed while dead by 10% and your helpful spells and abilities cost no resources for 2 min after being resurrected or until you enter combat."
+          ]
+        },
+        {
+          "id": "110309",
+          "name": "Reagent Economy",
+          "maxRanks": 1,
+          "gate": 10,
+          "requires": "110315",
+          "placeholder": false,
+          "row": 2650,
+          "col": 4200,
+          "ranks": [
+            "Your class abilities no longer require reagents purchaseable from vendors."
+          ]
+        },
+        {
+          "id": "110318",
+          "name": "Reinforce",
+          "maxRanks": 5,
+          "gate": 0,
+          "requires": null,
+          "placeholder": false,
+          "row": 3550,
+          "col": 2400,
+          "ranks": [
+            "You take 8% less durability loss when you die.",
+            "You take 16% less durability loss when you die.",
+            "You take 24% less durability loss when you die.",
+            "You take 32% less durability loss when you die.",
+            "You take 40% less durability loss when you die."
+          ]
+        },
+        {
+          "id": "110314",
+          "name": "Diplomat",
+          "maxRanks": 5,
+          "gate": 5,
+          "requires": null,
+          "placeholder": false,
+          "row": 3550,
+          "col": 3300,
+          "ranks": [
+            "Increases your reputation gains by 2%.",
+            "Increases your reputation gains by 4%.",
+            "Increases your reputation gains by 6%.",
+            "Increases your reputation gains by 8%.",
+            "Increases your reputation gains by 10%."
+          ]
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "level": 15,
+      "name": "Replica Ironforge Air Rifle"
+    },
+    {
+      "level": 25,
+      "name": "Spectral Bear Cub"
+    },
+    {
+      "level": 40,
+      "name": "Spectral Bear Tabard"
+    },
+    {
+      "level": 55,
+      "name": "Reins of the Spectral Bear"
+    }
+  ],
+  "notes": {
+    "hardcore": "Hardcore challenges arrive with Hardcore on 4 February 2027 and will be added once live.",
+    "legacyRank": "The reward track uses Legacy Rank. One Legacy Rank equalling one earned point is not confirmed."
+  }
+}
