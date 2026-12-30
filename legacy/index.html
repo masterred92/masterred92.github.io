@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoW Forever Legacy Points | MasterRed</title>
+<meta name="description" content="Track the 65 live WoW: Forever Legacy Challenges and plan a character's 16-point perk spend from game build 1.60.1.71619.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://masterred92.github.io/legacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WoW Forever Legacy Points | MasterRed">
+<meta property="og:description" content="Checklist for 65 Legacy Challenges and a planner for the three Legacy perk trees.">
+<meta property="og:url" content="https://masterred92.github.io/legacy/">
+<meta property="og:image" content="https://masterred92.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="MasterRed — Play smarter. Know more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://masterred92.github.io/og-image.png">
+<meta name="twitter:title" content="WoW Forever Legacy Points | MasterRed">
+<meta name="twitter:description" content="Checklist for 65 Legacy Challenges and a planner for the three Legacy perk trees.">
+<link rel="stylesheet" href="/site.css">
+<style>
+main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(2.2rem,5vw,3.6rem)}
+.legacy-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.legacy-stats div{padding:12px 16px;border-left:2px solid var(--red);background:var(--panel)}
+.legacy-stats strong{display:block;font-size:1.5rem}
+.challenge-grid,.tree-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 32px}
+.challenge-group h2,.tree h2{font-size:1.45rem}
+.challenge-group h3{margin:16px 0 8px;font-size:1rem;color:var(--gold)}
+.challenge{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-weight:500}
+.challenge input{width:auto;min-height:0;margin-top:5px}
+.challenge small{display:block;color:var(--muted);font-weight:400}
+.tree-head,.perk-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.perk{border-top:1px solid var(--line);padding:14px 0}
+.perk h3{margin:0;font-size:1.1rem}
+.perk.locked{opacity:.78}
+.perk.placeholder{opacity:.85}
+.choices{border:0;padding:0;margin:10px 0}
+.choices label{display:inline-flex;align-items:center;gap:6px;margin:0 12px 8px 0;font-weight:500}
+.choices input{width:auto;min-height:0}
+.share-row{display:block;margin:18px 0 28px}
+#shareUrl{margin-top:5px}
+.perk button:disabled{opacity:.7;color:var(--muted)}
+.reward-list{padding-left:1.2em}
+.reward-list li{margin:6px 0}
+@media(max-width:850px){.legacy-stats,.challenge-grid,.tree-grid,.share-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#legacy">Skip to Legacy Points</a>
+<header><div class="wrap nav"><a class="brand" href="/" aria-label="MasterRed home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#242428"/><path d="M10 49V13h9l13 18 13-18h9v36h-9V28L32 45 19 28v21z" fill="#DB353A"/><path d="M10 55h44" stroke="#DB353A" stroke-width="2"/></svg><span>MASTER<span class="red">RED</span></span></a><nav aria-label="Main navigation"><a href="/#catalogue">Addons</a><a href="/professions/">Profession planner</a><a href="/legacy/">Legacy Points</a><a href="/#support">Support</a><a href="https://x.com/MasterRed92">X ↗</a></nav></div></header>
+<main class="wrap" id="legacy">
+<div class="kicker">WoW: Forever &nbsp; / &nbsp; Legacy System</div>
+<h1>Legacy Points</h1>
+<p class="muted">Check the live account-wide challenges, then spend a character’s points in the three perk trees. Each completed challenge awards one Legacy Point.</p>
+<p class="muted">Game build <strong id="build">WoW: Forever 1.60.1.71619</strong>.</p>
+<p class="muted">Hardcore challenges arrive with Hardcore on 4 February 2027 and will be added once live.</p>
+<p><a href="#trees">Skip to perk planner</a></p>
+<noscript><p>Enable JavaScript to use the checklist and perk planner. The challenge and perk rules are stored in <a href="data.json">data.json</a>.</p></noscript>
+<p id="loading" role="status">Loading Legacy data…</p>
+<div id="app" hidden>
+<div class="legacy-stats" aria-live="polite">
+<div><strong id="earned">0</strong><span class="muted">Points earned</span></div>
+<div><strong id="spent">0</strong><span class="muted">Points spent</span></div>
+<div><strong id="limit">0</strong><span class="muted">Spend limit for this character</span></div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite">Each character can spend up to 16 points, and never more than the points earned.</p>
+<div class="hero-actions">
+<button type="button" class="primary" id="copyShare">Copy share link</button>
+<button type="button" id="resetAll">Reset checklist and planner</button>
+<button type="button" id="clearSaved">Clear saved checklist</button>
+</div>
+<label class="share-row" for="shareUrl">Share link<input id="shareUrl" readonly></label>
+<section aria-labelledby="reward-title">
+<h2 id="reward-title">Reward track</h2>
+<p class="muted">The client reward track lists these levels and rewards. One Legacy Rank equalling one earned point is not confirmed.</p>
+<ul class="reward-list" id="rewards"></ul>
+</section>
+<section aria-labelledby="challenge-title">
+<h2 id="challenge-title">Challenges</h2>
+<p class="muted">Sixty-five live challenges in six categories. Hardcore-only challenges are not listed.</p>
+<div class="challenge-grid" id="challenges"></div>
+</section>
+<section aria-labelledby="perk-title">
+<h2 id="perk-title">Perk planner</h2>
+<p class="muted">Professions, Adventure and Resourcefulness. Gates unlock at 5 and 10 points spent in a tree. Some perks need the previous perk at maximum rank. Talented is one perk with five choices. Dedicated Study awards 2 to 4 Elemental Essences when every listed tradeskill is already 300.</p>
+<div class="tree-grid" id="trees"></div>
+</section>
+</div>
+<p class="muted">Independent project. MasterRed is unaffiliated with Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries.</p>
+</main>
+<footer><div class="wrap"><a href="/#catalogue">All addons</a> &nbsp; · &nbsp; <a href="/professions/">Profession planner</a> &nbsp; · &nbsp; Free to use. No account or tracking scripts.</div></footer>
+<script src="legacy.js"></script>
+</body></html>

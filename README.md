@@ -6,7 +6,9 @@ Official catalogue for 31 free World of Warcraft: Forever addons.
 
 ## Maintenance
 
-- The site is a dependency-free static HTML document, with shared styles in `site.css` and a standalone profession planner at `/professions/`. GitHub Pages publishes the public site files. No paid hosting or third-party analytics are required.
+- The site is a dependency-free static HTML document, with shared styles in `site.css`, a standalone profession planner at `/professions/`, and a Legacy Points checklist and perk planner at `/legacy/`. GitHub Pages publishes the public site files. No paid hosting or third-party analytics are required.
+- `404.html` is the custom not-found page. Keep it in the Pages workflow file list with the other public files.
+- Addon cards show the supported WoW: Forever version from each public repository’s `.toc` `Interface` line. `16001` is 1.60.1 and `16002` is 1.60.2. If a line cannot be confirmed, leave that card without a version.
 - Each addon is a semantic article with a stable repository-based ID, category and class attributes. Update the corresponding JSON-LD ItemList when adding or removing an addon. Keep the visible count, hero statistics and sitemap date consistent.
 - Project descriptions and links are drawn from the MasterRed GitHub profile and the authenticated CurseForge/Wago portfolio inventories from 2026-11-30.
 - Every card has a CurseForge link and source repository. Wipe & Win Lines uses the confirmed canonical CurseForge slug `wipe-win-lines`.
@@ -38,3 +40,9 @@ The supporting JSON files under `professions/prices/` are for this planner only.
 Run `node test-planner.cjs` and `python3 test-refresh.py` to check the data, example, skill limits, cost logic and refresh safeguards. Browser smoke test: increase the homepage glove batch to two, follow the planner link and confirm 28 Medium Leather and 8 Fine Thread. Enter 12 owned leather. Change to skill 140–150 and check the estimate of 11 crafts. A goal of 171 should be rejected. Switch markets and confirm a price edit on one market does not appear on another. Verify copied links omit inventory and price overrides.
 
 The homepage and profession planner link to [MasterRed on GitHub Sponsors](https://github.com/sponsors/masterred92). Sponsorship is optional and all tools remain free.
+
+## Legacy Points
+
+The Legacy Points page uses live client data for WoW: Forever 1.60.1.71619, stored in `legacy/data.json`. It lists the 65 live challenges and the three perk trees. Each character can spend up to 16 points, and never more than the points earned. Hardcore-only challenges are omitted until Hardcore is live.
+
+Share links store checked challenges and spent ranks in the query string. The checklist can also be remembered in the browser; **Clear saved checklist** removes that copy. Run `node test-legacy.cjs` to check the challenge count, perk rules, gates, spend cap, prerequisites and share-link round trip. Also confirm every URL in `sitemap.xml` is copied by `.github/workflows/pages.yml`.
