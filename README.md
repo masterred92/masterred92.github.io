@@ -6,7 +6,7 @@ Official catalogue for 31 free World of Warcraft: Forever addons.
 
 ## Maintenance
 
-- The site is a dependency-free static HTML document, with shared styles in `site.css`, a standalone profession planner at `/professions/`, and a Legacy Points checklist and perk planner at `/legacy/`. GitHub Pages publishes the public site files. No paid hosting or third-party analytics are required.
+- The site is a dependency-free static HTML document, with shared styles in `site.css`, a standalone profession planner at `/professions/`, a Legacy Points checklist and perk planner at `/legacy/`, and a talent calculator at `/talents/`. GitHub Pages publishes the public site files. No paid hosting or third-party analytics are required.
 - `404.html` is the custom not-found page. Keep it in the Pages workflow file list with the other public files.
 - Addon cards show the supported WoW: Forever version from each public repository’s `.toc` `Interface` line. `16001` is 1.60.1 and `16002` is 1.60.2. If a line cannot be confirmed, leave that card without a version.
 - Each addon is a semantic article with a stable repository-based ID, category and class attributes. Update the corresponding JSON-LD ItemList when adding or removing an addon. Keep the visible count, hero statistics and sitemap date consistent.
@@ -46,3 +46,7 @@ The homepage and profession planner link to [MasterRed on GitHub Sponsors](https
 The Legacy Points page uses live client data for WoW: Forever 1.60.1.71619, stored in `legacy/data.json`. It lists the 65 live challenges and the three perk trees. Each character can spend up to 16 points, and never more than the points earned. Hardcore-only challenges are omitted until Hardcore is live.
 
 Share links store checked challenges and spent ranks in the query string. The checklist can also be remembered in the browser; **Clear saved checklist** removes that copy. Run `node test-legacy.cjs` to check the challenge count, perk rules, gates, spend cap, prerequisites and share-link round trip. Also confirm every URL in `sitemap.xml` is copied by `.github/workflows/pages.yml`.
+
+## Talent calculator
+
+The talent calculator at `/talents/` uses live client data for WoW: Forever 1.60.1.71619, stored in `talents/data.json`. It covers 9 classes, 27 trees and 467 talents, with 51 points at level 60 and Classic tier and prerequisite rules. Share links store the class and ranks in the query string. Run `node test-talents.cjs` to check the talent counts, rank text, tier gates, the 51-point cap, prerequisites, unlearn protection and the share-link round trip.

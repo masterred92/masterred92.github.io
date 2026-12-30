@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoW Forever Talent Calculator | MasterRed</title>
+<meta name="description" content="Plan WoW: Forever class talents for all 9 classes from game build 1.60.1.71619. 51 points, Classic tier rules, and shareable builds.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://masterred92.github.io/talents/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WoW Forever Talent Calculator | MasterRed">
+<meta property="og:description" content="Plan class talents for WoW: Forever with Classic 51-point rules and shareable links.">
+<meta property="og:url" content="https://masterred92.github.io/talents/">
+<meta property="og:image" content="https://masterred92.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="MasterRed — Play smarter. Know more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://masterred92.github.io/og-image.png">
+<meta name="twitter:title" content="WoW Forever Talent Calculator | MasterRed">
+<meta name="twitter:description" content="Plan class talents for WoW: Forever with Classic 51-point rules and shareable links.">
+<link rel="stylesheet" href="/site.css">
+<style>
+main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(2.2rem,5vw,3.6rem)}
+.talent-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.talent-stats div{padding:12px 16px;border-left:2px solid var(--red);background:var(--panel)}
+.talent-stats strong{display:block;font-size:1.5rem}
+.class-pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.class-pick button[aria-pressed="true"]{background:#B82D32;border-color:#B82D32;color:#fff}
+.tree-grid-wrap,.talent-trees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 32px}
+.talent-tree h2{font-size:1.35rem}
+.tree-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.tree-board{position:relative;margin-top:8px}
+.tree-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tree-arrows path{fill:none;stroke:var(--gold);stroke-width:2.5}
+.tree-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(78px,auto));gap:8px;position:relative;z-index:1}
+.talent{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;background:#17171b;display:flex;flex-direction:column}
+.talent.available{border-color:#8d7344}
+.talent.partial{border-color:var(--gold);background:#241f18}
+.talent.maxed{border-color:var(--gold);background:#2a2418}
+.talent.locked{opacity:.62}
+.talent-add{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;width:100%;min-height:78px;padding:8px 8px 28px;border:0;border-radius:8px;background:transparent;text-align:left;font-weight:650}
+.talent-name{font-size:.72rem;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.talent-rank{color:var(--gold);font-variant-numeric:tabular-nums;font-size:.78rem}
+.talent-flag{color:#ffbc9f;font-size:.65rem;font-weight:700}
+.talent-remove{position:absolute;right:4px;bottom:4px;min-height:28px;min-width:28px;padding:0 7px;font-size:1rem;line-height:1}
+.talent-tip{margin:0 0 24px}
+.talent-tip h2{font-size:1.25rem}
+.share-row{display:block;margin:18px 0 28px}
+#shareUrl{margin-top:5px}
+@media(max-width:980px){.talent-trees{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){.talent-stats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:390px){.tree-grid{gap:5px}.talent-name{font-size:.66rem}.talent-add{padding:6px 5px 26px;min-height:72px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#talents">Skip to talent calculator</a>
+<header><div class="wrap nav"><a class="brand" href="/" aria-label="MasterRed home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#242428"/><path d="M10 49V13h9l13 18 13-18h9v36h-9V28L32 45 19 28v21z" fill="#DB353A"/><path d="M10 55h44" stroke="#DB353A" stroke-width="2"/></svg><span>MASTER<span class="red">RED</span></span></a><nav aria-label="Main navigation"><a href="/#catalogue">Addons</a><a href="/professions/">Profession planner</a><a href="/legacy/">Legacy Points</a><a href="/talents/">Talents</a><a href="/#support">Support</a><a href="https://x.com/MasterRed92">X ↗</a></nav></div></header>
+<main class="wrap" id="talents">
+<div class="kicker">WoW: Forever &nbsp; / &nbsp; Class talents</div>
+<h1>Talent calculator</h1>
+<p class="muted">Plan a level 60 build for any class. The first point is available at level 10, then one point each level, for 51 points at level 60. Each row needs 5 points spent in that tree. A prerequisite needs its full rank.</p>
+<p class="muted">Game build <strong id="build">WoW: Forever 1.60.1.71619</strong>. Interface 16001.</p>
+<p class="muted">Click or tap a talent to add a rank. Right-click, use the minus control, or press Delete to remove a rank. A rank cannot be removed if a later talent would lose its requirement.</p>
+<noscript><p>Enable JavaScript to use the talent calculator. The talent data is stored in <a href="data.json">data.json</a>.</p></noscript>
+<p id="loading" role="status">Loading talent data…</p>
+<div id="app" hidden>
+<div class="class-pick" id="classPick" role="group" aria-label="Class"></div>
+<p class="muted">Showing <strong id="className">Warrior</strong> talents.</p>
+<div class="talent-stats" aria-live="polite">
+<div><strong id="pointsLeft">51</strong><span class="muted">Points left</span></div>
+<div><strong id="pointsSpent">0</strong><span class="muted">Points spent</span></div>
+<div><strong id="requiredLevel">10</strong><span class="muted">Required level</span></div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite">Choose a class, then spend up to 51 points.</p>
+<div class="hero-actions">
+<button type="button" class="primary" id="copyShare">Copy share link</button>
+<button type="button" id="resetAll">Reset all talents</button>
+</div>
+<label class="share-row" for="shareUrl">Share link<input id="shareUrl" readonly></label>
+<section class="box talent-tip" id="talentTip" aria-live="polite">
+<h2 id="tipName">Talent</h2>
+<p class="muted" id="tipRank">Select a talent to read its ranks.</p>
+<p id="tipText"></p>
+<p class="muted" id="tipNote" hidden></p>
+<button type="button" id="tipRemove" disabled>Remove rank</button>
+</section>
+<div class="talent-trees" id="trees"></div>
+</div>
+<p class="muted">Independent project. MasterRed is unaffiliated with Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries.</p>
+</main>
+<footer><div class="wrap"><a href="/#catalogue">All addons</a> &nbsp; · &nbsp; <a href="/professions/">Profession planner</a> &nbsp; · &nbsp; <a href="/legacy/">Legacy Points</a> &nbsp; · &nbsp; Free to use. No account or tracking scripts.</div></footer>
+<script src="talents.js"></script>
+</body></html>
