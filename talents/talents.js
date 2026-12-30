@@ -276,10 +276,15 @@ if (typeof document !== 'undefined') {
     $('tipNote').hidden = !notes.length;
     $('tipRemove').disabled = !canRemoveRank(data, plan, talent.id);
     $('tipRemove').dataset.remove = talent.id;
+    $('talentTip').classList.add('active');
+    $('talentTip').scrollTop = 0;
+    for (const previous of document.querySelectorAll('[data-add][aria-describedby]')) previous.removeAttribute('aria-describedby');
+    document.querySelector('[data-add="' + talent.id + '"]').setAttribute('aria-describedby', 'tipText tipNote');
   }
 
   function render(data, plan, selectedId) {
     const cls = classById(data, plan.classId);
+    const focused = document.activeElement;
     $('pointsLeft').textContent = String(pointsLeft(data, plan));
     $('pointsSpent').textContent = String(spentPoints(plan));
     $('requiredLevel').textContent = String(requiredLevel(data, plan));
@@ -315,7 +320,18 @@ if (typeof document !== 'undefined') {
       }
     }
     if (selectedId) showTalent(data, plan, selectedId);
+    if (focused && focused.disabled && focused.dataset.remove) {
+      document.querySelector('[data-add="' + focused.dataset.remove + '"]').focus({preventScroll: true});
+    }
     requestAnimationFrame(() => drawArrows(cls));
+  }
+
+  function revealTalent(selectedId) {
+    if (!selectedId || !$('talentTip').classList.contains('active')) return;
+    const tile = document.querySelector('[data-talent="' + selectedId + '"]');
+    if (!tile) return;
+    const overlap = tile.getBoundingClientRect().bottom - $('talentTip').getBoundingClientRect().top + 8;
+    if (overlap > 8) window.scrollBy({top: overlap, behavior: 'instant'});
   }
 
   function treeMarkup(tree) {
@@ -364,10 +380,12 @@ if (typeof document !== 'undefined') {
         $('tipText').textContent = '';
         $('tipNote').hidden = true;
         $('tipRemove').disabled = true;
+        $('talentTip').classList.remove('active');
       }
       writeUrl(data, plan);
       render(data, plan, selectedId);
       if (message) status(message);
+      revealTalent(selectedId);
     }
 
     mountTrees();
@@ -413,6 +431,7 @@ if (typeof document !== 'undefined') {
       if (!add) return;
       selectedId = add.dataset.add;
       showTalent(data, plan, selectedId);
+      if (add.matches(':focus-visible')) revealTalent(selectedId);
     });
 
     $('trees').addEventListener('mouseover', event => {
