@@ -33,11 +33,11 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .legacy-title{position:absolute;top:8px;left:0;right:36px;text-align:center;color:#f0d78a;font-weight:700;letter-spacing:.04em;text-shadow:0 1px 2px #000}
 .legacy-portrait{position:absolute;top:-8px;left:10px;width:42px;height:58px}
 .legacy-tabs{position:absolute;top:58px;right:-18px;display:flex;flex-direction:column;gap:6px}
-#tab-rewards{background-image:url(art/reward-diamond.webp)}
-#tab-challenges{background-image:url(art/points-icon.webp)}
-#tab-tree{background-image:url(art/tree-professions.webp)}
+#tab-rewards{background-image:url(art/tab-rewards.webp)}
+#tab-challenges{background-image:url(art/tab-challenges.webp)}
+#tab-tree{background-image:url(art/tab-tree.webp)}
 .legacy-close{position:absolute;top:6px;right:8px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid #8a7040;border-radius:2px;background:#3a1510;color:#f0d78a;font-size:.95rem;line-height:1}
-.legacy-tabs button{width:36px;height:36px;min-height:36px;padding:0;border:2px solid #6d5a32;border-radius:3px;background:#24180f center/22px no-repeat;color:transparent;font-size:0}
+.legacy-tabs button{width:36px;height:36px;min-height:36px;padding:0;border:2px solid #6d5a32;border-radius:3px;background:#0b0b0d center/cover no-repeat;color:transparent;font-size:0}
 .legacy-tabs .tab-label{font-size:0;color:transparent}
 .legacy-tabs button[aria-selected="true"]{border-color:#f0d78a;box-shadow:0 0 0 1px #000,0 0 10px #c8a16588}
 .legacy-pane{min-height:520px}
@@ -111,6 +111,7 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .choice-pop{display:none!important}
 .tree-foot{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:6px}
 .tree-foot .apply{min-width:140px;background:#3a3120;color:#9a9588;border-color:#5b5548}
+.tree-foot .apply:not(:disabled){background:#5a4318;color:#ffd100;border-color:#c8a165}
 .tree-foot .reset-tree{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:#6a1d1d url(art/reset.webp) center/14px no-repeat;border-color:#a33}
 .reward-pane{padding:18px 12px 8px;text-align:center}
 .reward-pane .reward-shield{width:72px;height:104px;margin:0 auto}
@@ -137,13 +138,15 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .tip-choices button{min-height:36px;padding:4px 8px;background:#24180f;color:#f0d78a}
 .tip-choices button[aria-pressed="true"]{border-color:#f0d78a;color:#fff}
 .tip-actions{display:flex;gap:8px;margin-top:8px}
+@media(min-width:769px){.tip-actions{display:none}}
 .tip-actions button{min-height:36px;padding:4px 12px}
 #tipLearn{background:#1f4d28;color:#fff;border-color:#3d8a4a}
 #tipRemove{background:#3a1510;color:#fff;border-color:#8a4040}
 #tipClose{display:none}
 .cat-toggle,.tree-spent-inline{display:none}
-.legacy-hint{margin:0 0 24px;font-size:.8rem;color:var(--muted)}
+.legacy-hint{margin:0 0 24px;font-size:14px;color:var(--muted)}
 @media(max-width:850px){
+.hero-actions button,.share-row{font-size:14px}
 .legacy-stats{grid-template-columns:minmax(0,1fr)}
 .legacy-window{padding:42px 12px 12px;max-width:none}
 .legacy-tabs{position:static;flex-direction:row;justify-content:flex-end;margin:0 0 8px}
@@ -158,7 +161,8 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .wrap{padding-left:8px;padding-right:8px}
 #pane-tree .points-bar,#pane-tree .tree-foot{position:sticky}
 #pane-tree .points-bar{top:0}
-#pane-tree .tree-foot{bottom:0}
+#pane-tree .tree-foot{position:fixed;left:0;right:0;bottom:0;padding:8px 12px;border-top:1px solid #3a3120}
+body:has(#pane-tree:not([hidden])){padding-bottom:68px}
 .legacy-window{padding:46px 8px 10px;font-size:14px}
 .legacy-title,.legacy-tabs button,.points-bar,.points-bar strong,.tree-stage-head h2,.cat-list button,.challenge-card,.challenge-card strong,.challenge-card small,.challenge-meter strong,.legacy-tip,.legacy-tip h2,.legacy-tip p,.tree-foot .apply{font-size:14px}
 .legacy-tabs{justify-content:stretch}
@@ -290,7 +294,7 @@ body:has(.legacy-tip.active){padding-bottom:46vh}
 </div>
 </section>
 </div>
-<p class="legacy-hint">On a computer, click a perk to learn a rank and right-click to unlearn one. On a phone, tap a perk to open its details, then use Learn or Remove. Keyboard: Enter or Space learns; Shift+Enter or Delete unlearns. A rank cannot be removed if a later perk would lose its requirement. Changes apply immediately, so Apply Changes stays greyed out.</p>
+<p class="legacy-hint">On a computer, click a perk to learn a rank and right-click to unlearn one. On a phone, tap a perk to open its details, then use Learn or Remove. Keyboard: Enter or Space learns; Shift+Enter or Delete unlearns. A rank cannot be removed if a later perk would lose its requirement. Apply Changes saves the perk changes you have made.</p>
 </div>
 <p class="muted">Independent project. MasterRed is unaffiliated with Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries. Perk icons and Legacy window artwork are © Blizzard Entertainment.</p>
 </main>

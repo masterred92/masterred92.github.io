@@ -402,6 +402,7 @@ if (typeof document !== 'undefined') {
     $('build').textContent = data.product + ' ' + data.build;
 
     let plan = emptyPlan(data);
+    let applied = null;
     const shared = location.search.includes('c=') || location.search.includes('p=');
     if (shared) plan = decodeShare(data, location.search);
     else plan = setChecked(data, plan, loadChecklist());
@@ -756,10 +757,16 @@ if (typeof document !== 'undefined') {
         const q = treeSearch.trim().toLowerCase();
         tile.classList.toggle('match', !!q && label.toLowerCase().includes(q));
       }
+      if (!applied) applied = clonePlan(plan);
+      $('applyChanges').disabled = perkKey(plan) === perkKey(applied);
       renderChallenges();
       if (selectedId && pane === 'tree') showPerk(selectedId);
       else if ($('legacyTip').classList.contains('active') || choicesOpen) hideTip();
       requestAnimationFrame(() => { placeNodes(); drawArrows(); });
+    }
+
+    function perkKey(value) {
+      return JSON.stringify([value.ranks, value.choices]);
     }
 
     function commit(next, message) {
@@ -769,6 +776,13 @@ if (typeof document !== 'undefined') {
       render();
       if (message) status(message);
     }
+
+    $('applyChanges').onclick = () => {
+      applied = clonePlan(plan);
+      writeUrl(plan);
+      render();
+      status('Changes applied.');
+    };
 
     function learnNode(id) {
       const node = nodeMap(data).get(String(id)).node;
@@ -1001,6 +1015,7 @@ if (typeof document !== 'undefined') {
     $('resetAll').onclick = () => {
       clearChecklistStore();
       hideChoices();
+      applied = null;
       commit(emptyPlan(data), 'Checklist and planner reset.');
     };
     $('clearSaved').onclick = () => {
