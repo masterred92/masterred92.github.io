@@ -108,10 +108,7 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .perk-node.maxed .perk-frame{background-image:url(art/icon-frame-green.webp);filter:drop-shadow(0 0 6px #ffd100)}
 .perk-node.maxed .perk-rank{color:#ffd100;border-color:#ffd100}
 .perk-node.placeholder{opacity:.8}
-.choice-pop{position:absolute;z-index:3;display:flex;gap:6px;padding:6px;border:1px solid #8a7040;background:#140e0af2}
-.choice-pop[hidden]{display:none!important}
-.choice-pop button{min-height:36px;padding:4px 8px;background:#24180f;color:#f0d78a}
-.choice-pop button[aria-pressed="true"]{border-color:#f0d78a;color:#fff}
+.choice-pop{display:none!important}
 .tree-foot{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:6px}
 .tree-foot .apply{min-width:140px;background:#3a3120;color:#9a9588;border-color:#5b5548}
 .tree-foot .reset-tree{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:#6a1d1d url(art/reset.webp) center/14px no-repeat;border-color:#a33}
@@ -135,6 +132,10 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 #tipNext strong{display:block;color:#fff}
 #tipReq{color:#ff2020}
 #tipHint{color:#1eff00}
+.tip-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tip-choices[hidden]{display:none!important}
+.tip-choices button{min-height:36px;padding:4px 8px;background:#24180f;color:#f0d78a}
+.tip-choices button[aria-pressed="true"]{border-color:#f0d78a;color:#fff}
 .tip-actions{display:flex;gap:8px;margin-top:8px}
 .tip-actions button{min-height:36px;padding:4px 12px}
 #tipLearn{background:#1f4d28;color:#fff;border-color:#3d8a4a}
@@ -198,8 +199,7 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 #tipClose{display:inline-flex;min-height:44px}
 .tip-actions button{flex:1;min-height:44px;font-size:16px}
 body:has(.legacy-tip.active){padding-bottom:46vh}
-.choice-pop{left:8px!important;right:8px;flex-wrap:wrap}
-.choice-pop button{min-height:44px;font-size:14px}
+.tip-choices button{min-height:44px;min-width:44px;font-size:14px}
 }
 @media(max-width:390px){
 .tree-board{height:320px}
@@ -241,6 +241,7 @@ body:has(.legacy-tip.active){padding-bottom:46vh}
 <p id="tipNext" hidden></p>
 <p id="tipReq" hidden></p>
 <p id="tipHint" hidden></p>
+<div class="tip-choices" id="tipChoices" hidden></div>
 <div class="tip-actions">
 <button type="button" id="tipLearn" disabled>Learn</button>
 <button type="button" id="tipRemove" disabled>Remove</button>

@@ -366,7 +366,10 @@ if (typeof document !== 'undefined') {
     const found = nodeMap(data).get(String(node.id));
     const reasons = [];
     const spent = treeSpent(data, plan, found.tree.id);
-    if (node.gate && spent < node.gate) reasons.push('Spend ' + (node.gate - spent) + ' more points in the ' + found.tree.name + ' Legacy Tree');
+    if (node.gate && spent < node.gate) {
+      const need = node.gate - spent;
+      reasons.push('Spend ' + need + ' more point' + (need === 1 ? '' : 's') + ' in the ' + found.tree.name + ' Legacy Tree');
+    }
     if (node.requires) {
       const req = nodeMap(data).get(String(node.requires));
       if (req && nodeRank(plan, req.node.id) < req.node.maxRanks) reasons.push('Requires all preceding talents');
@@ -406,6 +409,10 @@ if (typeof document !== 'undefined') {
     let pane = 'tree';
     let treeId = data.trees[0].id;
     let selectedId = '';
+    let choicesOpen = false;
+    let tipPinned = false;
+    let tipHideTimer = 0;
+    let keyboardFocus = false;
     let categoryId = data.categories[0].id;
     let groupName = '';
     let searchText = '';
@@ -613,23 +620,83 @@ if (typeof document !== 'undefined') {
         add.setAttribute('aria-describedby', 'tipText tipReq tipHint');
         placeTip(add);
       }
+      if (choicesOpen && node.choice) {
+        if ($('choicePop').hidden && $('tipChoices').hidden) showChoices(node, false);
+        else {
+          for (const button of document.querySelectorAll('[data-choice]')) {
+            button.setAttribute('aria-pressed', (plan.choices[node.id] || 0) === Number(button.dataset.choice) ? 'true' : 'false');
+          }
+        }
+      } else if (!node.choice) hideChoices();
     }
 
-    function hideChoices() {
-      $('choicePop').hidden = true;
-      $('choicePop').innerHTML = '';
-    }
-
-    function showChoices(node) {
-      const pop = $('choicePop');
-      const host = document.querySelector('[data-node="' + node.id + '"]');
-      pop.innerHTML = node.choices.map((choice, i) =>
+    function choiceButtons(node) {
+      return node.choices.map((choice, i) =>
         '<button type="button" data-choice="' + (i + 1) + '" aria-pressed="' +
         ((plan.choices[node.id] || 0) === i + 1 ? 'true' : 'false') + '">Level ' + choice.startLevel + '</button>'
       ).join('');
-      pop.hidden = false;
-      pop.style.left = Math.max(8, host.offsetLeft - 40) + 'px';
-      pop.style.top = Math.max(8, host.offsetTop - 44) + 'px';
+    }
+
+    function canChoose(node) {
+      return node.choice && node.choices.some((_, i) => canAddRank(data, plan, node.id, i + 1));
+    }
+
+    function hideChoices() {
+      choicesOpen = false;
+      $('choicePop').hidden = true;
+      $('choicePop').innerHTML = '';
+      $('tipChoices').hidden = true;
+      $('tipChoices').innerHTML = '';
+    }
+
+    function showChoices(node, focus) {
+      if (!canChoose(node) && !(plan.choices[node.id] > 0)) {
+        hideChoices();
+        return;
+      }
+      choicesOpen = true;
+      const sheet = $('tipChoices');
+      $('choicePop').hidden = true;
+      $('choicePop').innerHTML = '';
+      sheet.innerHTML = choiceButtons(node);
+      sheet.hidden = false;
+      if (focus) {
+        const first = sheet.querySelector('button');
+        if (first) first.focus();
+      }
+    }
+
+    function hideTip() {
+      window.clearTimeout(tipHideTimer);
+      tipHideTimer = 0;
+      tipPinned = false;
+      selectedId = '';
+      hideChoices();
+      $('legacyTip').classList.remove('active');
+    }
+
+    function tipHoldsFocus() {
+      const active = document.activeElement;
+      return !!(active && (active.closest('#legacyTip') || active.closest('#choicePop') || active.closest('[data-add]')));
+    }
+
+    function scheduleHideTip() {
+      if (compactTree() || tipPinned) return;
+      window.clearTimeout(tipHideTimer);
+      tipHideTimer = window.setTimeout(() => {
+        if ($('legacyTip').matches(':hover') || $('choicePop').matches(':hover') || $('treeBoard').matches(':hover')) return;
+        if (tipHoldsFocus()) return;
+        hideTip();
+      }, 120);
+    }
+
+    function revealSelectedNode() {
+      if (!compactTree() || !selectedId) return;
+      const add = document.querySelector('[data-add="' + selectedId + '"]');
+      if (!add || !$('legacyTip').classList.contains('active')) return;
+      const tip = $('legacyTip').getBoundingClientRect();
+      const box = add.getBoundingClientRect();
+      if (box.bottom > tip.top - 8) window.scrollBy(0, box.bottom - tip.top + 16);
     }
 
     function render() {
@@ -691,7 +758,7 @@ if (typeof document !== 'undefined') {
       }
       renderChallenges();
       if (selectedId && pane === 'tree') showPerk(selectedId);
-      else $('legacyTip').classList.remove('active');
+      else if ($('legacyTip').classList.contains('active') || choicesOpen) hideTip();
       requestAnimationFrame(() => { placeNodes(); drawArrows(); });
     }
 
@@ -712,9 +779,16 @@ if (typeof document !== 'undefined') {
         return;
       }
       if (node.choice) {
-        showChoices(node);
-        showPerk(id);
-        status('Select one Talented starting level.');
+        tipPinned = true;
+        if (canChoose(node)) {
+          showChoices(node, true);
+          showPerk(id);
+          status('Select one Talented starting level.');
+        } else {
+          hideChoices();
+          showPerk(id);
+          status(lockReason(data, plan, node) || 'Talented cannot be learned yet.');
+        }
         return;
       }
       hideChoices();
@@ -738,9 +812,7 @@ if (typeof document !== 'undefined') {
       const tab = event.target.closest('[data-pane]');
       if (!tab) return;
       pane = tab.dataset.pane;
-      selectedId = '';
-      hideChoices();
-      $('legacyTip').classList.remove('active');
+      hideTip();
       render();
     });
 
@@ -748,9 +820,7 @@ if (typeof document !== 'undefined') {
       const button = event.target.closest('[data-tree]');
       if (!button || button.dataset.tree === treeId) return;
       treeId = button.dataset.tree;
-      selectedId = '';
-      hideChoices();
-      $('legacyTip').classList.remove('active');
+      hideTip();
       mountTree();
       render();
       status(currentTree().name + ' tree.');
@@ -761,9 +831,12 @@ if (typeof document !== 'undefined') {
       if (!add) return;
       if (compactTree()) {
         selectedId = add.dataset.add;
+        tipPinned = true;
         const node = nodeMap(data).get(String(selectedId)).node;
-        if (node.choice && canAddRank(data, plan, node.id, 1)) showChoices(node);
+        if (canChoose(node)) showChoices(node, false);
+        else hideChoices();
         showPerk(selectedId);
+        requestAnimationFrame(revealSelectedNode);
         return;
       }
       learnNode(add.dataset.add);
@@ -779,17 +852,44 @@ if (typeof document !== 'undefined') {
     $('treeNodes').addEventListener('focusin', event => {
       const add = event.target.closest('[data-add]');
       if (!add) return;
+      if (compactTree() && !keyboardFocus) return;
       selectedId = add.dataset.add;
+      tipPinned = false;
       showPerk(selectedId);
+    });
+
+    $('treeNodes').addEventListener('focusout', event => {
+      const next = event.relatedTarget;
+      if (next && (next.closest('#legacyTip') || next.closest('#choicePop') || next.closest('[data-add]'))) return;
+      scheduleHideTip();
     });
 
     $('treeNodes').addEventListener('mouseover', event => {
       if (!window.matchMedia('(hover: hover)').matches || compactTree()) return;
       const tile = event.target.closest('[data-node]');
       if (!tile) return;
+      window.clearTimeout(tipHideTimer);
       selectedId = tile.dataset.node;
+      tipPinned = false;
       showPerk(selectedId);
     });
+
+    $('treeBoard').addEventListener('mouseleave', scheduleHideTip);
+    $('legacyTip').addEventListener('mouseenter', () => window.clearTimeout(tipHideTimer));
+    $('legacyTip').addEventListener('mouseleave', scheduleHideTip);
+    $('choicePop').addEventListener('mouseenter', () => window.clearTimeout(tipHideTimer));
+    $('choicePop').addEventListener('mouseleave', scheduleHideTip);
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Tab') keyboardFocus = true;
+      if (event.key === 'Escape' && ($('legacyTip').classList.contains('active') || choicesOpen)) {
+        const back = selectedId;
+        hideTip();
+        const add = back && document.querySelector('[data-add="' + back + '"]');
+        if (add) add.focus();
+      }
+    });
+    document.addEventListener('pointerdown', () => { keyboardFocus = false; });
 
     $('treeNodes').addEventListener('keydown', event => {
       const add = event.target.closest('[data-add]');
@@ -800,13 +900,21 @@ if (typeof document !== 'undefined') {
       }
     });
 
-    $('choicePop').addEventListener('click', event => {
+    function pickChoice(event) {
       const button = event.target.closest('[data-choice]');
       if (!button) return;
       const next = addRank(data, plan, '110298', Number(button.dataset.choice));
       hideChoices();
+      tipPinned = compactTree();
+      selectedId = '110298';
       commit(next, spentPoints(next) >= spentPoints(plan) && next.choices['110298'] ? 'Talented choice selected.' : 'That Talented choice cannot be learned yet.');
-    });
+      if (!compactTree()) {
+        const add = document.querySelector('[data-add="110298"]');
+        if (add) add.focus();
+      }
+    }
+    $('choicePop').addEventListener('click', pickChoice);
+    $('tipChoices').addEventListener('click', pickChoice);
 
     $('tipLearn').onclick = () => {
       const id = $('tipLearn').dataset.learn;
@@ -817,8 +925,7 @@ if (typeof document !== 'undefined') {
       if (id) unlearnNode(id);
     };
     $('tipClose').onclick = () => {
-      $('legacyTip').classList.remove('active');
-      hideChoices();
+      hideTip();
     };
 
     $('resetTree').onclick = () => {
