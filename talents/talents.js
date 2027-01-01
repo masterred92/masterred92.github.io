@@ -242,22 +242,24 @@ if (typeof document !== 'undefined') {
         const b = to.getBoundingClientRect();
         const req = talentMap(cls).get(String(talent.requires));
         const lit = req && talentRank(plan, req.talent.id) >= req.talent.maxRanks;
-        const stroke = lit ? '#f0d060' : '#6a6458';
-        let d;
+        const stroke = lit ? '#ffd100' : '#77736b';
+        let d, points;
         if (Math.abs(a.top - b.top) < 8) {
           const sx = a.right - box.left;
           const ex = b.left - box.left;
           const y = a.top + a.height / 2 - box.top;
-          d = 'M' + sx + ' ' + y + ' H' + ex;
+          d = 'M' + sx + ' ' + y + ' H' + (ex - 8);
+          points = ex + ',' + y + ' ' + (ex - 10) + ',' + (y - 7) + ' ' + (ex - 10) + ',' + (y + 7);
         } else {
           const x1 = a.left + a.width / 2 - box.left;
           const y1 = a.bottom - box.top;
           const x2 = b.left + b.width / 2 - box.left;
           const y2 = b.top - box.top;
           const mid = (y1 + y2) / 2;
-          d = 'M' + x1 + ' ' + y1 + ' V' + mid + ' H' + x2 + ' V' + y2;
+          d = 'M' + x1 + ' ' + y1 + ' V' + mid + ' H' + x2 + ' V' + (y2 - 8);
+          points = x2 + ',' + y2 + ' ' + (x2 - 7) + ',' + (y2 - 10) + ' ' + (x2 + 7) + ',' + (y2 - 10);
         }
-        parts.push('<path d="' + d + '" stroke="' + stroke + '" />');
+        parts.push('<path d="' + d + '" stroke="' + stroke + '" /><polygon points="' + points + '" fill="' + stroke + '" />');
       }
       svg.innerHTML = parts.join('');
     }
@@ -337,6 +339,8 @@ if (typeof document !== 'undefined') {
     $('className').textContent = cls.name;
     $('frameClass').textContent = cls.name;
     $('framePoints').textContent = String(pointsLeft(data, plan));
+    $('frameSummary').innerHTML = '<span>Points left: ' + pointsLeft(data, plan) + ' &nbsp; · &nbsp; Level required: ' + requiredLevel(data, plan) + '</span><span>' +
+      cls.trees.map(tree => escapeHtml(tree.name) + ': ' + treeSpent(cls, plan, tree.name)).join(' &nbsp; · &nbsp; ') + '</span>';
     for (const button of document.querySelectorAll('[data-class]')) {
       const on = button.dataset.class === cls.id;
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -362,8 +366,6 @@ if (typeof document !== 'undefined') {
           add.setAttribute('aria-label', talent.name + ', rank ' + rank + ' of ' + talent.maxRanks + ', ' + state +
             (talent.unconfirmed ? ', unconfirmed' : ''));
         }
-        const remove = tile.querySelector('[data-remove]');
-        if (remove) remove.disabled = !canRemoveRank(data, plan, talent.id);
       }
     }
     if (selectedId) showTalent(data, plan, selectedId);
@@ -389,9 +391,7 @@ if (typeof document !== 'undefined') {
         ';grid-row:' + (talent.row + 1) + '"><button type="button" class="talent-add" data-add="' + talent.id +
         '"><img class="talent-icon" src="icons/' + escapeHtml(talent.icon) + '" alt="" width="40" height="40">' +
         '<span class="talent-rank" data-rank>0/' + talent.maxRanks + '</span>' + mark +
-        '<span class="talent-name">' + escapeHtml(talent.name) + '</span></button>' +
-        '<button type="button" class="talent-remove" data-remove="' + talent.id +
-        '" aria-label="Remove rank from ' + escapeHtml(talent.name) + '">−</button></div>';
+        '<span class="talent-name">' + escapeHtml(talent.name) + '</span></button></div>';
     }).join('');
     const slug = escapeHtml(tree.name).replace(/\s+/g, '-');
     return '<section class="talent-tree" aria-labelledby="tree-' + slug +
@@ -452,7 +452,6 @@ if (typeof document !== 'undefined') {
 
     $('trees').addEventListener('click', event => {
       const add = event.target.closest('[data-add]');
-      const remove = event.target.closest('[data-remove]');
       const reset = event.target.closest('[data-reset-tree]');
       if (add) {
         selectedId = add.dataset.add;
@@ -460,11 +459,6 @@ if (typeof document !== 'undefined') {
         const next = addRank(data, plan, selectedId);
         const added = spentPoints(next) > spentPoints(plan);
         commit(next, added ? talent.name + ' rank added.' : (lockReason(data, plan, talent) || talent.name + ' is already at maximum rank.'));
-      } else if (remove) {
-        selectedId = remove.dataset.remove;
-        const talent = talentMap(classById(data, plan.classId)).get(selectedId).talent;
-        const next = removeRank(data, plan, selectedId);
-        commit(next, spentPoints(next) < spentPoints(plan) ? talent.name + ' rank removed.' : (talentRank(plan, talent.id) ? 'That rank cannot be removed without breaking a later talent.' : talent.name + ' has no rank to remove.'));
       } else if (reset) {
         commit(resetTree(data, plan, reset.dataset.resetTree), reset.dataset.resetTree + ' reset.');
       }
@@ -498,7 +492,7 @@ if (typeof document !== 'undefined') {
     $('trees').addEventListener('keydown', event => {
       const add = event.target.closest('[data-add]');
       if (!add) return;
-      if (event.key === 'Delete' || event.key === 'Backspace' || event.key === '-') {
+      if ((event.key === 'Enter' && event.shiftKey) || event.key === 'Delete' || event.key === 'Backspace' || event.key === '-') {
         event.preventDefault();
         selectedId = add.dataset.add;
         const talent = talentMap(classById(data, plan.classId)).get(selectedId).talent;
