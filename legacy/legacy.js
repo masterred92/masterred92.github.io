@@ -171,7 +171,10 @@ function canRefundRank(data, plan, nodeId) {
   const found = nodeMap(data).get(String(nodeId));
   if (!found || found.node.placeholder) return false;
   if (nodeRank(plan, nodeId) <= 0) return false;
-  return planIsValid(data, reducedPlan(plan, found.node));
+  const reduced = reducedPlan(plan, found.node);
+  // Refunds remain possible when the plan is over the earned-points limit.
+  reduced.limitToEarned = false;
+  return planIsValid(data, reduced);
 }
 
 function refundRank(data, plan, nodeId) {
@@ -205,7 +208,7 @@ function setChecked(data, plan, ids) {
   const allowed = new Set(challengeIds(data));
   const next = clonePlan(plan);
   next.checked = [...new Set(ids.map(String).filter(id => allowed.has(id)))];
-  return clampSpent(data, next);
+  return next;
 }
 
 function toggleChallenge(data, plan, id, on) {
@@ -228,6 +231,31 @@ function clampSpent(data, plan) {
     next.choices = reduced.choices;
   }
   return next;
+}
+
+function overBudgetText(data, plan) {
+  if (!plan.limitToEarned || spentPoints(plan) <= spendLimit(data, plan)) return '';
+  const spent = spentPoints(plan);
+  return 'Plan uses ' + spent + (spent === 1 ? ' point' : ' points') + ", you've earned " + earnedPoints(plan);
+}
+
+function searchPerks(data, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return data.trees.map(tree => ({
+    tree,
+    nodes: tree.nodes.filter(node => !node.placeholder && node.name.toLowerCase().includes(q))
+  })).filter(match => match.nodes.length);
+}
+
+function searchTree(data, currentId, query) {
+  const matches = searchPerks(data, query);
+  if (!matches.length) return currentId;
+  const q = query.trim().toLowerCase();
+  const exact = matches.filter(match => match.nodes.some(node => node.name.toLowerCase() === q));
+  const preferred = exact.length ? exact : matches;
+  const found = preferred.find(match => match.tree.id === currentId) || preferred[0];
+  return found.tree.id;
 }
 
 function encodeShare(plan) {
@@ -297,7 +325,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     STORE_KEY, challengeIds, perkNodes, emptyPlan, earnedPoints, spentPoints, treeSpent,
     spendLimit, canAddRank, addRank, canRefundRank, refundRank, resetTree, setChecked, toggleChallenge,
-    encodeShare, decodeShare, rankText, clampSpent, planIsValid
+    encodeShare, decodeShare, rankText, clampSpent, planIsValid, overBudgetText, searchPerks, searchTree
   };
 }
 
@@ -465,7 +493,7 @@ if (typeof document !== 'undefined') {
       $('challengeDetail').innerHTML = items.map(item => {
         const on = plan.checked.includes(String(item.id));
         return '<article class="challenge-card' + (on ? ' done' : '') + '"><img class="challenge-icon" src="' + escapeHtml(item.icon) +
-          '" alt="" width="36" height="36"><div><strong>' + escapeHtml(item.title) + '</strong><small>' +
+          '" alt="" width="36" height="36"><div><strong>' + escapeHtml(item.title) + (on ? '<span class="challenge-complete"><span aria-hidden="true">&#10003;</span> Completed</span>' : '') + '</strong><small>' +
           escapeHtml(item.requirement) + '</small></div><label><input type="checkbox" data-challenge="' + item.id + '"' +
           (on ? ' checked' : '') + ' aria-label="' + escapeHtml(item.title) + '"><img class="point-badge" src="art/points-shield.webp" alt="" width="22" height="32"></label></article>';
       }).join('') || '<p class="muted">No challenges match that search.</p>';
@@ -723,6 +751,9 @@ if (typeof document !== 'undefined') {
       $('limitEarned').checked = !!plan.limitToEarned;
       $('shareUrl').value = shareUrl(plan);
       $('availablePoints').textContent = 'Available points: ' + available;
+      const over = overBudgetText(data, plan);
+      $('overBudget').hidden = !over;
+      $('overBudget').textContent = over ? over + '. Remove ranks, tick more challenges, or turn off the limit.' : '';
       $('challengeLevel').textContent = String(earned);
       $('challengePoints').textContent = 'Legacy Points ' + earned + ' / ' + data.challengeCount;
       $('challengeFill').style.width = Math.min(100, (earned / data.challengeCount) * 100) + '%';
@@ -769,8 +800,17 @@ if (typeof document !== 'undefined') {
         const label = node.placeholder ? 'Unknown' : node.name;
         if (add) add.setAttribute('aria-label', label + ', rank ' + displayRank(node, plan) + ', ' + state);
         const q = treeSearch.trim().toLowerCase();
-        tile.classList.toggle('match', !!q && label.toLowerCase().includes(q));
+        tile.classList.toggle('match', !!q && !node.placeholder && label.toLowerCase().includes(q));
       }
+      const matches = searchPerks(data, treeSearch);
+      const others = matches.filter(match => match.tree.id !== treeId);
+      const results = $('treeSearchResults');
+      const resultHtml = !treeSearch.trim() ? '' : !matches.length ? 'No perks match that search.' :
+        others.length ? '<span>Found in</span>' + others.map(match =>
+          '<button type="button" data-search-tree="' + match.tree.id + '">' + escapeHtml(match.tree.name + ': ' + match.nodes.map(node => node.name).join(', ')) + '</button>'
+        ).join('') : '';
+      if (results.innerHTML !== resultHtml) results.innerHTML = resultHtml;
+      results.hidden = !resultHtml;
       if (!applied) applied = clonePlan(plan);
       $('applyChanges').disabled = perkKey(plan) === perkKey(applied);
       renderChallenges();
@@ -959,10 +999,8 @@ if (typeof document !== 'undefined') {
     $('limitEarned').onchange = () => {
       const next = clonePlan(plan);
       next.limitToEarned = $('limitEarned').checked;
-      const limited = next.limitToEarned ? clampSpent(data, next) : next;
-      const dropped = spentPoints(next) - spentPoints(limited);
-      commit(limited, next.limitToEarned
-        ? 'Spending is limited to the ' + earnedPoints(limited) + ' points earned from checked challenges.' + (dropped ? ' Spent ranks were reduced to stay within earned points.' : '')
+      commit(next, next.limitToEarned
+        ? 'Spending is limited to the ' + spendLimit(data, next) + ' points earned from checked challenges.'
         : 'Plan mode: you can spend up to ' + data.spendCap + ' points without ticking challenges.');
     };
 
@@ -1004,16 +1042,29 @@ if (typeof document !== 'undefined') {
       treeSearch = event.target.value;
       if ($('treeSearch').value !== treeSearch) $('treeSearch').value = treeSearch;
       if ($('treeSearchMobile').value !== treeSearch) $('treeSearchMobile').value = treeSearch;
+      selectSearchTree(searchTree(data, treeId, treeSearch));
+    }
+    function selectSearchTree(id) {
+      if (id !== treeId) {
+        treeId = id;
+        hideTip();
+        mountTree();
+      }
       render();
     }
+    $('treeSearchResults').addEventListener('click', event => {
+      const button = event.target.closest('[data-search-tree]');
+      if (!button) return;
+      selectSearchTree(button.dataset.searchTree);
+      document.querySelector('.perk-node.match .perk-add').focus();
+    });
     $('treeSearch').addEventListener('input', onTreeSearch);
     $('treeSearchMobile').addEventListener('input', onTreeSearch);
 
     function setChallenge(id, checked) {
       const next = toggleChallenge(data, plan, id, checked);
-      const dropped = spentPoints(plan) - spentPoints(next);
       commit(next, checked ? 'Challenge checked. ' + earnedPoints(next) + ' points earned.' :
-        ('Challenge cleared. ' + earnedPoints(next) + ' points earned.' + (dropped ? ' Spent ranks were reduced to stay within earned points.' : '')));
+        ('Challenge cleared. ' + earnedPoints(next) + ' points earned.'));
     }
 
     $('challengeDetail').addEventListener('change', event => {
@@ -1050,7 +1101,7 @@ if (typeof document !== 'undefined') {
       clearChecklistStore();
       const next = clonePlan(plan);
       next.checked = [];
-      commit(clampSpent(data, next), 'Saved checklist cleared.');
+      commit(next, 'Saved checklist cleared.');
     };
 
     let pressTimer = 0;
