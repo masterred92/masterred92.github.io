@@ -74,6 +74,11 @@ plan = earn(rules.emptyPlan(data), 10);
 for (let i = 0; i < 5; i++) plan = rules.addRank(data, plan, '110291');
 assert.equal(rules.canAddRank(data, plan, '110292'), true);
 plan = rules.addRank(data, plan, '110292');
+assert.equal(rules.canRefundRank(data, plan, '110291'), false);
+plan = rules.refundRank(data, plan, '110291');
+assert.equal(plan.ranks['110291'], 5);
+assert.equal(plan.ranks['110292'], 1);
+plan = rules.refundRank(data, plan, '110292');
 plan = rules.refundRank(data, plan, '110291');
 assert.equal(plan.ranks['110291'], 4);
 assert.equal(plan.ranks['110292'], 0);
@@ -97,6 +102,11 @@ assert.equal(rules.spentPoints(plan), 6);
 plan = rules.addRank(data, plan, '110298', 5);
 assert.equal(plan.choices['110298'], 5);
 assert.equal(rules.spentPoints(plan), 6);
+assert.equal(rules.canRefundRank(data, plan, '110301'), false);
+plan = rules.refundRank(data, plan, '110301');
+assert.equal(plan.ranks['110301'], 5);
+assert.equal(plan.ranks['110298'], 1);
+plan = rules.refundRank(data, plan, '110298');
 plan = rules.refundRank(data, plan, '110301');
 assert.equal(plan.ranks['110301'], 4);
 assert.equal(plan.ranks['110298'], 0);
@@ -162,6 +172,12 @@ for (const loc of locs) {
 assert(workflow.includes('404.html'));
 assert(workflow.includes('legacy/data.json'));
 assert(workflow.includes('legacy/icons/'));
+assert(workflow.includes('legacy/art/'));
+for (const challenge of data.challenges) {
+  assert(challenge.icon && fs.existsSync('legacy/' + challenge.icon), challenge.title + ' icon file missing');
+}
+assert(fs.existsSync('legacy/art/tree-bg.webp'));
+assert(fs.existsSync('legacy/art/tree-professions.webp'));
 assert(workflow.includes('refresh-prices.py'));
 
 console.log('legacy data and rules verified');
