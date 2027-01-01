@@ -28,6 +28,11 @@ for (const tree of data.trees) {
   for (const node of tree.nodes.filter(n => n.placeholder)) {
     assert.equal(node.text, 'To be added in a future update.');
   }
+  for (const node of tree.nodes.filter(n => !n.placeholder)) {
+    assert(node.icon, node.name + ' missing icon');
+    const iconPath = node.icon.startsWith('../') ? node.icon.slice(3) : 'legacy/' + node.icon;
+    assert(fs.existsSync(iconPath), node.name + ' icon file missing');
+  }
 }
 
 const talented = perks.find(n => n.name === 'Talented');
@@ -156,6 +161,7 @@ for (const loc of locs) {
 }
 assert(workflow.includes('404.html'));
 assert(workflow.includes('legacy/data.json'));
+assert(workflow.includes('legacy/icons/'));
 assert(workflow.includes('refresh-prices.py'));
 
 console.log('legacy data and rules verified');

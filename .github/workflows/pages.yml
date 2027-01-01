@@ -34,13 +34,17 @@ jobs:
           set -eu
           mkdir -p _site/professions/prices
           mkdir -p _site/CodexAtlas
-          mkdir -p _site/legacy
-          mkdir -p _site/talents
+          mkdir -p _site/legacy/icons
+          mkdir -p _site/talents/icons
+          mkdir -p _site/talents/backgrounds
           cp CodexAtlas/index.html _site/CodexAtlas/
           cp index.html 404.html site.css favicon.svg og-image.png robots.txt sitemap.xml .nojekyll _site/
           cp professions/index.html professions/planner.js professions/recipes.json professions/materials.json professions/DEB-LICENSE.txt _site/professions/
           cp legacy/index.html legacy/legacy.js legacy/data.json _site/legacy/
+          cp legacy/icons/* _site/legacy/icons/
           cp talents/index.html talents/talents.js talents/data.json _site/talents/
+          cp talents/icons/* _site/talents/icons/
+          cp talents/backgrounds/* _site/talents/backgrounds/
           for market in us-horde us-alliance eu-horde eu-alliance; do
             test -s "professions/prices/${market}.json"
             cp "professions/prices/${market}.json" _site/professions/prices/
