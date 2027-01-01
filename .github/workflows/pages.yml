@@ -35,6 +35,7 @@ jobs:
           mkdir -p _site/professions/prices
           mkdir -p _site/CodexAtlas
           mkdir -p _site/legacy/icons
+          mkdir -p _site/legacy/art
           mkdir -p _site/talents/icons
           mkdir -p _site/talents/backgrounds
           cp CodexAtlas/index.html _site/CodexAtlas/
@@ -42,6 +43,7 @@ jobs:
           cp professions/index.html professions/planner.js professions/recipes.json professions/materials.json professions/DEB-LICENSE.txt _site/professions/
           cp legacy/index.html legacy/legacy.js legacy/data.json _site/legacy/
           cp legacy/icons/* _site/legacy/icons/
+          cp legacy/art/* _site/legacy/art/
           cp talents/index.html talents/talents.js talents/data.json _site/talents/
           cp talents/icons/* _site/talents/icons/
           cp talents/backgrounds/* _site/talents/backgrounds/

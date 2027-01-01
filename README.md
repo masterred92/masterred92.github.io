@@ -43,9 +43,9 @@ The homepage and profession planner link to [MasterRed on GitHub Sponsors](https
 
 ## Legacy Points
 
-The Legacy Points page uses live client data for WoW: Forever 1.60.1.71619, stored in `legacy/data.json`. It lists the 65 live challenges and the three perk trees. Each perk shows its spell icon. Each character can spend up to 16 points, and never more than the points earned. Hardcore-only challenges are omitted until Hardcore is live.
+The Legacy Points page uses live client data for WoW: Forever 1.60.1.71619, stored in `legacy/data.json`. It lists the 65 live challenges and the three perk trees in the Legacy window layout: Progress Track, Challenges, and one perk tree at a time. On a phone the tree icons become a row of tabs, a tapped perk opens a bottom sheet with Learn and Remove, and the Challenges categories collapse above the list. Each perk shows its spell icon. Each character can spend up to 16 points, and never more than the points earned. Hardcore-only challenges are omitted until Hardcore is live.
 
-Share links store checked challenges and spent ranks in the query string. The checklist can also be remembered in the browser; **Clear saved checklist** removes that copy. Run `node test-legacy.cjs` to check the challenge count, perk rules, gates, spend cap, prerequisites and share-link round trip. Also confirm every URL in `sitemap.xml` is copied by `.github/workflows/pages.yml`.
+Share links store checked challenges and spent ranks in the query string. The checklist can also be remembered in the browser; **Clear saved checklist** removes that copy. Run `node test-legacy.cjs` to check the challenge count, perk rules, gates, spend cap, prerequisites, blocked refunds and share-link round trip. Also confirm every URL in `sitemap.xml` is copied by `.github/workflows/pages.yml`. Perk icons and Legacy window artwork are © Blizzard Entertainment.
 
 ## Talent calculator
 

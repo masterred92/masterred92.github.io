@@ -42,424 +42,477 @@
       "title": "Novice Warrior",
       "category": "Classes",
       "group": "Warrior",
-      "requirement": "Reach Level 25 for the first time on a Warrior",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Warrior.",
+      "points": 1,
+      "icon": "icons/classicon_warrior.webp"
     },
     {
       "id": 61500,
       "title": "Experienced Warrior",
       "category": "Classes",
       "group": "Warrior",
-      "requirement": "Reach Level 45 for the first time on a Warrior",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Warrior.",
+      "points": 1,
+      "icon": "icons/classicon_warrior.webp"
     },
     {
       "id": 61501,
       "title": "Master Warrior",
       "category": "Classes",
       "group": "Warrior",
-      "requirement": "Reach Level 60 for the first time on a Warrior",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Warrior.",
+      "points": 1,
+      "icon": "icons/classicon_warrior.webp"
     },
     {
       "id": 61997,
       "title": "Novice Paladin",
       "category": "Classes",
       "group": "Paladin",
-      "requirement": "Reach Level 25 for the first time on a Paladin",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Paladin.",
+      "points": 1,
+      "icon": "icons/classicon_paladin.webp"
     },
     {
       "id": 61998,
       "title": "Experienced Paladin",
       "category": "Classes",
       "group": "Paladin",
-      "requirement": "Reach Level 45 for the first time on a Paladin",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Paladin.",
+      "points": 1,
+      "icon": "icons/classicon_paladin.webp"
     },
     {
       "id": 61999,
       "title": "Master Paladin",
       "category": "Classes",
       "group": "Paladin",
-      "requirement": "Reach Level 60 for the first time on a Paladin",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Paladin.",
+      "points": 1,
+      "icon": "icons/classicon_paladin.webp"
     },
     {
       "id": 61989,
       "title": "Novice Hunter",
       "category": "Classes",
       "group": "Hunter",
-      "requirement": "Reach Level 25 for the first time on a Hunter",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Hunter.",
+      "points": 1,
+      "icon": "icons/classicon_hunter.webp"
     },
     {
       "id": 61992,
       "title": "Experienced Hunter",
       "category": "Classes",
       "group": "Hunter",
-      "requirement": "Reach Level 45 for the first time on a Hunter",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Hunter.",
+      "points": 1,
+      "icon": "icons/classicon_hunter.webp"
     },
     {
       "id": 61993,
       "title": "Master Hunter",
       "category": "Classes",
       "group": "Hunter",
-      "requirement": "Reach Level 60 for the first time on a Hunter",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Hunter.",
+      "points": 1,
+      "icon": "icons/classicon_hunter.webp"
     },
     {
       "id": 62003,
       "title": "Novice Rogue",
       "category": "Classes",
       "group": "Rogue",
-      "requirement": "Reach Level 25 for the first time on a Rogue",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Rogue.",
+      "points": 1,
+      "icon": "icons/classicon_rogue.webp"
     },
     {
       "id": 62004,
       "title": "Experienced Rogue",
       "category": "Classes",
       "group": "Rogue",
-      "requirement": "Reach Level 45 for the first time on a Rogue",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Rogue.",
+      "points": 1,
+      "icon": "icons/classicon_rogue.webp"
     },
     {
       "id": 62005,
       "title": "Master Rogue",
       "category": "Classes",
       "group": "Rogue",
-      "requirement": "Reach Level 60 for the first time on a Rogue",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Rogue.",
+      "points": 1,
+      "icon": "icons/classicon_rogue.webp"
     },
     {
       "id": 62000,
       "title": "Novice Priest",
       "category": "Classes",
       "group": "Priest",
-      "requirement": "Reach Level 25 for the first time on a Priest",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Priest.",
+      "points": 1,
+      "icon": "icons/classicon_priest.webp"
     },
     {
       "id": 62001,
       "title": "Experienced Priest",
       "category": "Classes",
       "group": "Priest",
-      "requirement": "Reach Level 45 for the first time on a Priest",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Priest.",
+      "points": 1,
+      "icon": "icons/classicon_priest.webp"
     },
     {
       "id": 62002,
       "title": "Master Priest",
       "category": "Classes",
       "group": "Priest",
-      "requirement": "Reach Level 60 for the first time on a Priest",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Priest.",
+      "points": 1,
+      "icon": "icons/classicon_priest.webp"
     },
     {
       "id": 62006,
       "title": "Novice Shaman",
       "category": "Classes",
       "group": "Shaman",
-      "requirement": "Reach Level 25 for the first time on a Shaman",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Shaman.",
+      "points": 1,
+      "icon": "icons/classicon_shaman.webp"
     },
     {
       "id": 62007,
       "title": "Experienced Shaman",
       "category": "Classes",
       "group": "Shaman",
-      "requirement": "Reach Level 45 for the first time on a Shaman",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Shaman.",
+      "points": 1,
+      "icon": "icons/classicon_shaman.webp"
     },
     {
       "id": 62008,
       "title": "Master Shaman",
       "category": "Classes",
       "group": "Shaman",
-      "requirement": "Reach Level 60 for the first time on a Shaman",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Shaman.",
+      "points": 1,
+      "icon": "icons/classicon_shaman.webp"
     },
     {
       "id": 61994,
       "title": "Novice Mage",
       "category": "Classes",
       "group": "Mage",
-      "requirement": "Reach Level 25 for the first time on a Mage",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Mage.",
+      "points": 1,
+      "icon": "icons/classicon_mage.webp"
     },
     {
       "id": 61995,
       "title": "Experienced Mage",
       "category": "Classes",
       "group": "Mage",
-      "requirement": "Reach Level 45 for the first time on a Mage",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Mage.",
+      "points": 1,
+      "icon": "icons/classicon_mage.webp"
     },
     {
       "id": 61996,
       "title": "Master Mage",
       "category": "Classes",
       "group": "Mage",
-      "requirement": "Reach Level 60 for the first time on a Mage",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Mage.",
+      "points": 1,
+      "icon": "icons/classicon_mage.webp"
     },
     {
       "id": 62009,
       "title": "Novice Warlock",
       "category": "Classes",
       "group": "Warlock",
-      "requirement": "Reach Level 25 for the first time on a Warlock",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Warlock.",
+      "points": 1,
+      "icon": "icons/classicon_warlock.webp"
     },
     {
       "id": 62010,
       "title": "Experienced Warlock",
       "category": "Classes",
       "group": "Warlock",
-      "requirement": "Reach Level 45 for the first time on a Warlock",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Warlock.",
+      "points": 1,
+      "icon": "icons/classicon_warlock.webp"
     },
     {
       "id": 62011,
       "title": "Master Warlock",
       "category": "Classes",
       "group": "Warlock",
-      "requirement": "Reach Level 60 for the first time on a Warlock",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Warlock.",
+      "points": 1,
+      "icon": "icons/classicon_warlock.webp"
     },
     {
       "id": 61502,
       "title": "Novice Druid",
       "category": "Classes",
       "group": "Druid",
-      "requirement": "Reach Level 25 for the first time on a Druid",
-      "points": 1
+      "requirement": "Reach level 25 for the first time on a Druid.",
+      "points": 1,
+      "icon": "icons/classicon_druid.webp"
     },
     {
       "id": 61503,
       "title": "Experienced Druid",
       "category": "Classes",
       "group": "Druid",
-      "requirement": "Reach Level 45 for the first time on a Druid",
-      "points": 1
+      "requirement": "Reach level 45 for the first time on a Druid.",
+      "points": 1,
+      "icon": "icons/classicon_druid.webp"
     },
     {
       "id": 61504,
       "title": "Master Druid",
       "category": "Classes",
       "group": "Druid",
-      "requirement": "Reach Level 60 for the first time on a Druid",
-      "points": 1
+      "requirement": "Reach level 60 for the first time on a Druid.",
+      "points": 1,
+      "icon": "icons/classicon_druid.webp"
     },
     {
       "id": 62012,
       "title": "Journeyman Alchemist",
       "category": "Tradeskills",
       "group": "Alchemy",
-      "requirement": "Reach 150 skill in Alchemy",
-      "points": 1
+      "requirement": "Reach 150 skill in Alchemy for the first time.",
+      "points": 1,
+      "icon": "icons/trade_alchemy.webp"
     },
     {
       "id": 62013,
       "title": "Expert Alchemist",
       "category": "Tradeskills",
       "group": "Alchemy",
-      "requirement": "Reach 225 skill in Alchemy",
-      "points": 1
+      "requirement": "Reach 225 skill in Alchemy for the first time.",
+      "points": 1,
+      "icon": "icons/trade_alchemy.webp"
     },
     {
       "id": 62014,
       "title": "Artisan Alchemist",
       "category": "Tradeskills",
       "group": "Alchemy",
-      "requirement": "Reach 300 skill in Alchemy",
-      "points": 1
+      "requirement": "Reach 300 skill in Alchemy for the first time.",
+      "points": 1,
+      "icon": "icons/trade_alchemy.webp"
     },
     {
       "id": 62015,
       "title": "Journeyman Blacksmith",
       "category": "Tradeskills",
       "group": "Blacksmithing",
-      "requirement": "Reach 150 skill in Blacksmithing",
-      "points": 1
+      "requirement": "Reach 150 skill in Blacksmithing for the first time.",
+      "points": 1,
+      "icon": "icons/trade_blacksmithing.webp"
     },
     {
       "id": 62016,
       "title": "Expert Blacksmith",
       "category": "Tradeskills",
       "group": "Blacksmithing",
-      "requirement": "Reach 225 skill in Blacksmithing",
-      "points": 1
+      "requirement": "Reach 225 skill in Blacksmithing for the first time.",
+      "points": 1,
+      "icon": "icons/trade_blacksmithing.webp"
     },
     {
       "id": 62017,
       "title": "Artisan Blacksmith",
       "category": "Tradeskills",
       "group": "Blacksmithing",
-      "requirement": "Reach 300 skill in Blacksmithing",
-      "points": 1
+      "requirement": "Reach 300 skill in Blacksmithing for the first time.",
+      "points": 1,
+      "icon": "icons/trade_blacksmithing.webp"
     },
     {
       "id": 62018,
       "title": "Journeyman Enchanter",
       "category": "Tradeskills",
       "group": "Enchanting",
-      "requirement": "Reach 150 skill in Enchanting",
-      "points": 1
+      "requirement": "Reach 150 skill in Enchanting for the first time.",
+      "points": 1,
+      "icon": "icons/trade_engraving.webp"
     },
     {
       "id": 62019,
       "title": "Expert Enchanter",
       "category": "Tradeskills",
       "group": "Enchanting",
-      "requirement": "Reach 225 skill in Enchanting",
-      "points": 1
+      "requirement": "Reach 225 skill in Enchanting for the first time.",
+      "points": 1,
+      "icon": "icons/trade_engraving.webp"
     },
     {
       "id": 62020,
       "title": "Artisan Enchanter",
       "category": "Tradeskills",
       "group": "Enchanting",
-      "requirement": "Reach 300 skill in Enchanting",
-      "points": 1
+      "requirement": "Reach 300 skill in Enchanting for the first time.",
+      "points": 1,
+      "icon": "icons/trade_engraving.webp"
     },
     {
       "id": 62021,
       "title": "Journeyman Engineer",
       "category": "Tradeskills",
       "group": "Engineering",
-      "requirement": "Reach 150 skill in Engineering",
-      "points": 1
+      "requirement": "Reach 150 skill in Engineering for the first time.",
+      "points": 1,
+      "icon": "icons/trade_engineering.webp"
     },
     {
       "id": 62022,
       "title": "Expert Engineer",
       "category": "Tradeskills",
       "group": "Engineering",
-      "requirement": "Reach 225 skill in Engineering",
-      "points": 1
+      "requirement": "Reach 225 skill in Engineering for the first time.",
+      "points": 1,
+      "icon": "icons/trade_engineering.webp"
     },
     {
       "id": 62023,
       "title": "Artisan Engineer",
       "category": "Tradeskills",
       "group": "Engineering",
-      "requirement": "Reach 300 skill in Engineering",
-      "points": 1
+      "requirement": "Reach 300 skill in Engineering for the first time.",
+      "points": 1,
+      "icon": "icons/trade_engineering.webp"
     },
     {
       "id": 62024,
       "title": "Journeyman Leatherworker",
       "category": "Tradeskills",
       "group": "Leatherworking",
-      "requirement": "Reach 150 skill in Leatherworking",
-      "points": 1
+      "requirement": "Reach 150 skill in Leatherworking for the first time.",
+      "points": 1,
+      "icon": "icons/trade_leatherworking.webp"
     },
     {
       "id": 62025,
       "title": "Expert Leatherworker",
       "category": "Tradeskills",
       "group": "Leatherworking",
-      "requirement": "Reach 225 skill in Leatherworking",
-      "points": 1
+      "requirement": "Reach 225 skill in Leatherworking for the first time.",
+      "points": 1,
+      "icon": "icons/trade_leatherworking.webp"
     },
     {
       "id": 62026,
       "title": "Artisan Leatherworker",
       "category": "Tradeskills",
       "group": "Leatherworking",
-      "requirement": "Reach 300 skill in Leatherworking",
-      "points": 1
+      "requirement": "Reach 300 skill in Leatherworking for the first time.",
+      "points": 1,
+      "icon": "icons/trade_leatherworking.webp"
     },
     {
       "id": 62028,
       "title": "Journeyman Tailor",
       "category": "Tradeskills",
       "group": "Tailoring",
-      "requirement": "Reach 150 skill in Tailoring",
-      "points": 1
+      "requirement": "Reach 150 skill in Tailoring for the first time.",
+      "points": 1,
+      "icon": "icons/trade_tailoring.webp"
     },
     {
       "id": 62029,
       "title": "Expert Tailor",
       "category": "Tradeskills",
       "group": "Tailoring",
-      "requirement": "Reach 225 skill in Tailoring",
-      "points": 1
+      "requirement": "Reach 225 skill in Tailoring for the first time.",
+      "points": 1,
+      "icon": "icons/trade_tailoring.webp"
     },
     {
       "id": 62030,
       "title": "Artisan Tailor",
       "category": "Tradeskills",
       "group": "Tailoring",
-      "requirement": "Reach 300 skill in Tailoring",
-      "points": 1
+      "requirement": "Reach 300 skill in Tailoring for the first time.",
+      "points": 1,
+      "icon": "icons/trade_tailoring.webp"
     },
     {
       "id": 62382,
       "title": "Explorer",
       "category": "Adventure",
-      "group": null,
+      "group": "Explorer",
       "requirement": "Have a character with the Explore Azeroth achievement.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/inv_misc_map08.webp"
     },
     {
       "id": 62054,
       "title": "Lord Valthalak Laid to Rest",
       "category": "Adventure",
-      "group": null,
-      "requirement": "Complete the questline beginning with an Earnest Proposition, and ending with Saving the Best for Last.",
-      "points": 1
+      "group": "Lord Valthalak Laid to Rest",
+      "requirement": "Complete the questline beginning with An Earnest Proposition, and ending with Saving the Best for Last.",
+      "points": 1,
+      "icon": "icons/achievement_dungeon_upperblackrockspire.webp"
     },
     {
       "id": 62031,
       "title": "Novice Spelunker",
       "category": "Dungeons",
       "group": null,
-      "requirement": "Complete the Ruins of Loradaeron and Excavation: Wetlands dungeons.",
-      "points": 1
+      "requirement": "Complete the following dungeons.",
+      "points": 1,
+      "icon": "icons/inv_shield_1h_lordaeron_d_01.webp"
     },
     {
       "id": 62032,
       "title": "Experienced Spelunker",
       "category": "Dungeons",
       "group": null,
-      "requirement": "Complete the City of Dalaran, Drowned City, and Krol'Dok Stronghold dungeons.",
-      "points": 1
+      "requirement": "Complete the following dungeons.",
+      "points": 1,
+      "icon": "icons/achievement_reputation_ogre.webp"
     },
     {
       "id": 62033,
       "title": "Master Spelunker",
       "category": "Dungeons",
       "group": null,
-      "requirement": "Complete the Alcaz Island, Timbermaw Hold, and Shaper's Terrace dungeons.",
-      "points": 1
+      "requirement": "Complete the following dungeons.",
+      "points": 1,
+      "icon": "icons/achievement_reputation_timbermaw.webp"
     },
     {
       "id": 684,
       "title": "Conqueror of the Lair",
       "category": "Raids",
       "group": null,
-      "requirement": "Complete Onyxia's Lair.",
-      "points": 1
+      "requirement": "Defeat Onyxia.",
+      "points": 1,
+      "icon": "icons/achievement_boss_onyxia.webp"
     },
     {
       "id": 62034,
       "title": "Conqueror of the Wilds",
       "category": "Raids",
       "group": null,
-      "requirement": "Complete the Hyjal Summit raid.",
-      "points": 1
+      "requirement": "Defeat the following encounters in Hyjal Summit.",
+      "points": 1,
+      "icon": "icons/achievement_zone_mounthyjal.webp"
     },
     {
       "id": 62035,
       "title": "Conqueror of the Deeps",
       "category": "Raids",
       "group": null,
-      "requirement": "Complete the Barrow Deeps raid.",
-      "points": 1
+      "requirement": "Defeat the following encounters in the Barrow Deeps.",
+      "points": 1,
+      "icon": "icons/achievement_dungeon_vaultofthewardens.webp"
     },
     {
       "id": 62041,
@@ -467,7 +520,8 @@
       "category": "PvP",
       "group": "Ranks",
       "requirement": "Reach the rank of Sergeant in the Player vs. Player Honor System.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_pvp_g_03.webp"
     },
     {
       "id": 62042,
@@ -475,15 +529,17 @@
       "category": "PvP",
       "group": "Ranks",
       "requirement": "Reach the rank of Knight-Lieutenant or Blood Guard in the Player vs. Player Honor System.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_pvp_g_07.webp"
     },
     {
       "id": 62043,
       "title": "Rank 10",
       "category": "PvP",
       "group": "Ranks",
-      "requirement": "Reach the rank of Commander or Champion in the Player vs. Player Honor System.",
-      "points": 1
+      "requirement": "Reach the rank of Lieutenant-Commander or Champion in the Player vs. Player Honor System.",
+      "points": 1,
+      "icon": "icons/achievement_pvp_g_10.webp"
     },
     {
       "id": 62044,
@@ -491,7 +547,8 @@
       "category": "PvP",
       "group": "Ranks",
       "requirement": "Reach the rank of Field Marshal or Warlord in the Player vs. Player Honor System.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_pvp_g_13.webp"
     },
     {
       "id": 62045,
@@ -499,7 +556,8 @@
       "category": "PvP",
       "group": "Ranks",
       "requirement": "Reach the rank of Grand Marshal or High Warlord in the Player vs. Player Honor System.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_pvp_g_14.webp"
     },
     {
       "id": 62046,
@@ -507,7 +565,8 @@
       "category": "PvP",
       "group": "Reputations",
       "requirement": "Reach exalted reputation with the Frostwolf Clan or Stormpike Guard.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_zone_alteracmountains_01.webp"
     },
     {
       "id": 62047,
@@ -515,7 +574,8 @@
       "category": "PvP",
       "group": "Reputations",
       "requirement": "Reach exalted reputation with the Defilers or League of Arathor.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_zone_arathihighlands_01.webp"
     },
     {
       "id": 62048,
@@ -523,15 +583,17 @@
       "category": "PvP",
       "group": "Reputations",
       "requirement": "Reach exalted reputation with the Warsong Outriders or Silverwing Sentinels.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_bg_winwsg.webp"
     },
     {
       "id": 62049,
       "title": "Master of Darkspear Islands",
       "category": "PvP",
       "group": "Reputations",
-      "requirement": "Reach exalted reputation with the horde or alliance faction at the Southseas Archipelago battleground.",
-      "points": 1
+      "requirement": "Reach exalted reputation with the Darkspear Raiders or Theramore Expeditionary Force.",
+      "points": 1,
+      "icon": "icons/trade_archaeology_troll_tablet.webp"
     },
     {
       "id": 63340,
@@ -539,7 +601,8 @@
       "category": "PvP",
       "group": "Season Journey",
       "requirement": "Complete Week 4 of the Field of Honor Journey.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_rankedpvp_01.webp"
     },
     {
       "id": 63341,
@@ -547,7 +610,8 @@
       "category": "PvP",
       "group": "Season Journey",
       "requirement": "Complete Week 7 of the Field of Honor Journey.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_rankedpvp_01.webp"
     },
     {
       "id": 63342,
@@ -555,7 +619,8 @@
       "category": "PvP",
       "group": "Season Journey",
       "requirement": "Complete Week 10 of the Field of Honor Journey.",
-      "points": 1
+      "points": 1,
+      "icon": "icons/achievement_rankedpvp_01.webp"
     }
   ],
   "trees": [
