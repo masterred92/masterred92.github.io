@@ -25,14 +25,15 @@ function emptyPlan(data) {
     ranks[node.id] = 0;
     if (node.choice) choices[node.id] = 0;
   }
-  return { checked: [], ranks, choices };
+  return { checked: [], ranks, choices, limitToEarned: false };
 }
 
 function clonePlan(plan) {
   return {
     checked: plan.checked.slice(),
     ranks: { ...plan.ranks },
-    choices: { ...plan.choices }
+    choices: { ...plan.choices },
+    limitToEarned: !!plan.limitToEarned
   };
 }
 
@@ -51,7 +52,8 @@ function treeSpent(data, plan, treeId) {
 }
 
 function spendLimit(data, plan) {
-  return Math.min(data.spendCap, earnedPoints(plan));
+  if (plan.limitToEarned) return Math.min(data.spendCap, earnedPoints(plan));
+  return data.spendCap;
 }
 
 function nodeRank(plan, nodeId) {
@@ -375,7 +377,7 @@ if (typeof document !== 'undefined') {
       if (req && nodeRank(plan, req.node.id) < req.node.maxRanks) reasons.push('Requires all preceding talents');
     }
     if (spentPoints(plan) >= spendLimit(data, plan) && nodeRank(plan, node.id) < (node.choice ? 1 : node.maxRanks)) {
-      reasons.push('Requires an available Legacy Point');
+      reasons.push(plan.limitToEarned ? 'Requires an available Legacy Point. Tick challenges, or turn off the earned-points limit' : 'Requires an available Legacy Point');
     }
     return reasons.join('. ') + (reasons.length ? '.' : '');
   }
@@ -419,6 +421,7 @@ if (typeof document !== 'undefined') {
     let searchText = '';
     let challengeFilter = 'all';
     let treeSearch = '';
+    const collapsedCats = new Set();
 
     function currentTree() {
       return data.trees.find(tree => tree.id === treeId) || data.trees[0];
@@ -440,7 +443,7 @@ if (typeof document !== 'undefined') {
           escapeHtml(group) + '">' + escapeHtml(group) + '</button>'
         ).join('');
         return '<button type="button" role="treeitem" data-cat="' + escapeHtml(cat.id) + '">' + escapeHtml(cat.name) +
-          '</button>' + kids;
+          (kids ? '<span class="cat-mark" aria-hidden="true"></span>' : '') + '</button>' + kids;
       }).join('');
     }
 
@@ -469,6 +472,16 @@ if (typeof document !== 'undefined') {
       for (const button of $('catList').querySelectorAll('[data-cat]')) {
         const on = button.dataset.cat === categoryId && (button.dataset.group || '') === groupName;
         button.setAttribute('aria-current', on ? 'true' : 'false');
+      }
+      for (const button of $('catList').querySelectorAll('[data-cat]:not([data-group])')) {
+        const closed = collapsedCats.has(button.dataset.cat);
+        button.classList.toggle('collapsed', closed);
+        if (button.querySelector('.cat-mark')) button.setAttribute('aria-expanded', closed ? 'false' : 'true');
+        let child = button.nextElementSibling;
+        while (child && child.classList.contains('child')) {
+          child.hidden = closed;
+          child = child.nextElementSibling;
+        }
       }
       const current = $('catList').querySelector('[aria-current="true"]');
       $('catToggle').textContent = current ? current.textContent : 'Categories';
@@ -707,6 +720,7 @@ if (typeof document !== 'undefined') {
       $('earned').textContent = String(earned);
       $('spent').textContent = String(spent);
       $('limit').textContent = String(spendLimit(data, plan));
+      $('limitEarned').checked = !!plan.limitToEarned;
       $('shareUrl').value = shareUrl(plan);
       $('availablePoints').textContent = 'Available points: ' + available;
       $('challengeLevel').textContent = String(earned);
@@ -942,6 +956,16 @@ if (typeof document !== 'undefined') {
       hideTip();
     };
 
+    $('limitEarned').onchange = () => {
+      const next = clonePlan(plan);
+      next.limitToEarned = $('limitEarned').checked;
+      const limited = next.limitToEarned ? clampSpent(data, next) : next;
+      const dropped = spentPoints(next) - spentPoints(limited);
+      commit(limited, next.limitToEarned
+        ? 'Spending is limited to the ' + earnedPoints(limited) + ' points earned from checked challenges.' + (dropped ? ' Spent ranks were reduced to stay within earned points.' : '')
+        : 'Plan mode: you can spend up to ' + data.spendCap + ' points without ticking challenges.');
+    };
+
     $('resetTree').onclick = () => {
       hideChoices();
       commit(resetTree(data, plan, treeId), currentTree().name + ' tree reset.');
@@ -950,6 +974,10 @@ if (typeof document !== 'undefined') {
     $('catList').addEventListener('click', event => {
       const button = event.target.closest('[data-cat]');
       if (!button) return;
+      if (!button.dataset.group && button.dataset.cat === categoryId && !groupName && button.querySelector('.cat-mark')) {
+        if (collapsedCats.has(categoryId)) collapsedCats.delete(categoryId);
+        else collapsedCats.add(categoryId);
+      } else if (!button.dataset.group) collapsedCats.delete(button.dataset.cat);
       categoryId = button.dataset.cat;
       groupName = button.dataset.group || '';
       searchText = '';

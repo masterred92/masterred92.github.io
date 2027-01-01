@@ -55,7 +55,13 @@ function earn(plan, n) {
 }
 
 let plan = rules.emptyPlan(data);
+assert.equal(plan.limitToEarned, false);
+assert.equal(rules.spendLimit(data, plan), 16);
+assert.equal(rules.canAddRank(data, plan, '110290'), true);
+plan.limitToEarned = true;
+assert.equal(rules.spendLimit(data, plan), 0);
 assert.equal(rules.canAddRank(data, plan, '110290'), false);
+plan = rules.emptyPlan(data);
 plan = earn(plan, 1);
 assert.equal(rules.canAddRank(data, plan, '110290'), true);
 plan = rules.addRank(data, plan, '110290');
@@ -127,6 +133,10 @@ plan = earn(rules.emptyPlan(data), 8);
 plan = rules.addRank(data, plan, '110290');
 plan = rules.toggleChallenge(data, plan, data.challenges[0].id, false);
 assert.equal(rules.earnedPoints(plan), 7);
+assert.equal(rules.spentPoints(plan), 1);
+plan.limitToEarned = true;
+plan = rules.toggleChallenge(data, plan, data.challenges[1].id, false);
+assert.equal(rules.earnedPoints(plan), 6);
 assert(rules.spentPoints(plan) <= rules.earnedPoints(plan));
 
 plan = earn(rules.emptyPlan(data), 6);
@@ -179,5 +189,16 @@ for (const challenge of data.challenges) {
 assert(fs.existsSync('legacy/art/tree-bg.webp'));
 assert(fs.existsSync('legacy/art/tree-professions.webp'));
 assert(workflow.includes('refresh-prices.py'));
+
+// Plan mode keeps a shared build that spends more points than the checked challenges award.
+const planned = rules.decodeShare(data, '?p=110290.5_110291.5');
+assert.equal(rules.spentPoints(planned), 10);
+assert.equal(rules.earnedPoints(planned), 0);
+assert.equal(planned.limitToEarned, false);
+
+const pageHtml = fs.readFileSync('legacy/index.html', 'utf8');
+assert(pageHtml.includes('id="limitEarned"'), 'earned-points limit toggle missing');
+assert(pageHtml.includes('Plan mode'), 'plan mode explanation missing');
+assert(fs.readFileSync('legacy/legacy.js', 'utf8').includes('collapsedCats'), 'category collapse missing');
 
 console.log('legacy data and rules verified');
