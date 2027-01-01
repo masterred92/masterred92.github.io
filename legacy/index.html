@@ -69,9 +69,10 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .challenge-tools select{width:auto}
 .challenge-detail{overflow:auto;max-height:430px;padding-right:2px}
 .challenge-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 28px;gap:10px;align-items:center;margin:0 0 7px;padding:8px 10px;border:1px solid #6d5a32;background:#1c140e;color:#f3e6c4;min-height:68px;cursor:pointer}
-.challenge-card.done,.challenge-card:focus-within{border-color:#c8a165;background:#2a2114;color:#f3e6c4}
-.challenge-card.done strong,.challenge-card:focus-within strong{color:#fff}
-.challenge-card.done small,.challenge-card:focus-within small{color:#e7d7a8}
+.challenge-card.done{border-color:#e0b567;background:linear-gradient(115deg,#23453e 0,#603b28 40%,#6d432c 100%);color:#fff;box-shadow:0 0 8px #c8a16544}
+.challenge-card:focus-within{outline:2px solid #7ec8ff;outline-offset:1px}
+.challenge-card.done strong{color:#fff}
+.challenge-card.done small{color:#fff4df}
 .challenge-card img.challenge-icon{width:36px;height:36px;border:1px solid #6d5a32;background:#111}
 .challenge-card strong{display:block;color:#fff}
 .challenge-card small{display:block;color:#c8c0b0}
@@ -79,6 +80,16 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .challenge-card label{display:flex;align-items:center;justify-content:center}
 .challenge-card input{position:absolute;opacity:0;width:1px;height:1px}
 .challenge-card .point-badge{width:22px;height:32px;border:0;background:transparent}
+.challenge-card:not(.done){border-color:#493d29;background:#17120e}
+.challenge-card:not(.done) img.challenge-icon{filter:grayscale(1) brightness(.65)}
+.challenge-card:not(.done) .point-badge{filter:grayscale(1);opacity:.35}
+.challenge-card:not(.done) strong{color:#beb6a8}
+.challenge-card:not(.done) small{color:#ada597}
+.challenge-card.done img.challenge-icon{border-color:#e0b567}
+.challenge-card.done .point-badge{filter:sepia(.65) saturate(1.8) brightness(1.25) drop-shadow(0 0 4px #ffd100)}
+.challenge-card.done small:before{background:#65db70}
+.challenge-complete{display:inline-block;margin-left:8px;color:#ffe36e;font-size:14px;white-space:nowrap}
+.challenge-card.done .challenge-complete span{color:#7be67f;font-weight:800}
 .tree-layout{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px;min-height:430px}
 .tree-pick{display:flex;flex-direction:column;gap:8px;padding:36px 6px 8px;background:#140e0a99;border:1px solid #3a3120}
 .tree-pick button{width:68px;height:68px;min-height:68px;padding:0;border:0;border-radius:8px;background:#1a120c}
@@ -94,6 +105,12 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .tree-emblem img{width:84px;height:84px;border-radius:50%;border:3px solid #8a7040;background:#111}
 .tree-spent{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:-10px auto 0;border-radius:50%;background:#0b0b0d;border:2px solid #6d5a32;color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
 .perk-node.match .perk-frame{filter:drop-shadow(0 0 6px #7ec8ff)}
+.perk-node.match .perk-add{outline:2px solid #7ec8ff;outline-offset:2px;border-radius:4px}
+.tree-search-results{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 8px;color:#f3e6c4;font-size:14px}
+.tree-search-results[hidden],.over-budget[hidden]{display:none!important}
+.tree-search-results button{min-height:32px;padding:4px 10px;background:#100c08;color:#bfe5ff;border:1px solid #6d5a32;font-size:14px;text-align:left}
+.over-budget{flex:0 0 100%;order:10;padding:4px 2px;color:#ff8d80;font-size:14px;font-weight:700}
+.points-bar:has(.over-budget:not([hidden])){flex-wrap:wrap}
 .tree-board{position:relative;height:360px;margin:0}
 .tree-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .tree-arrows path{fill:none;stroke-width:3;stroke-linecap:butt}
@@ -164,6 +181,7 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 }
 @media(max-width:768px){
 .plan-mode{margin-left:0;min-height:44px}
+.tree-search-results button{min-height:44px}
 .perk-node{scroll-margin-bottom:76px}
 .wrap{padding-left:8px;padding-right:8px}
 #pane-tree .points-bar,#pane-tree .tree-foot{position:sticky}
@@ -289,8 +307,9 @@ body:has(.legacy-tip.active){padding-bottom:46vh}
 </div>
 </section>
 <section class="legacy-pane" id="pane-tree" role="tabpanel" aria-labelledby="tab-tree">
-<div class="points-bar"><img src="art/points-shield.webp" alt=""><strong id="availablePoints">Available points: 0</strong><span class="tree-spent-inline">Spent <span id="treeSpentSticky">0</span></span><label class="plan-mode" for="limitEarned"><input type="checkbox" id="limitEarned"> Limit to points I've earned</label><label class="muted tree-search-desktop" for="treeSearch">Search perks</label><input class="tree-search" id="treeSearch" type="search" placeholder="Search"></div>
+<div class="points-bar"><img src="art/points-shield.webp" alt=""><strong id="availablePoints">Available points: 0</strong><span class="tree-spent-inline">Spent <span id="treeSpentSticky">0</span></span><label class="plan-mode" for="limitEarned"><input type="checkbox" id="limitEarned"> Limit to points I've earned</label><label class="muted tree-search-desktop" for="treeSearch">Search perks</label><input class="tree-search" id="treeSearch" type="search" placeholder="Search"><div class="over-budget" id="overBudget" aria-live="polite" hidden></div></div>
 <label class="muted" for="treeSearchMobile">Search perks</label><input class="tree-search-mobile" id="treeSearchMobile" type="search" placeholder="Search" hidden>
+<div class="tree-search-results" id="treeSearchResults" aria-live="polite" hidden></div>
 <div class="tree-layout">
 <div class="tree-pick" id="treePick" role="group" aria-label="Legacy trees"></div>
 <div class="tree-stage">

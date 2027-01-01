@@ -201,4 +201,120 @@ assert(pageHtml.includes('id="limitEarned"'), 'earned-points limit toggle missin
 assert(pageHtml.includes('Plan mode'), 'plan mode explanation missing');
 assert(fs.readFileSync('legacy/legacy.js', 'utf8').includes('collapsedCats'), 'category collapse missing');
 
+{
+  const vm = require('node:vm');
+  const source = fs.readFileSync('legacy/legacy.js', 'utf8');
+  for (const tree of data.trees) {
+    for (const node of tree.nodes.filter(n => !n.placeholder)) {
+      const query = '  ' + node.name.toUpperCase() + ' ';
+      assert.equal(rules.searchTree(data, '1187', query), tree.id);
+      assert(rules.searchPerks(data, query).some(m => m.nodes.some(n => n.id === node.id)));
+    }
+  }
+  assert.equal(rules.searchTree(data, '1187', 'diplomat'), '1189');
+  assert.equal(rules.searchTree(data, '1188', 'zzzz'), '1188');
+  assert.equal(rules.searchTree(data, '1188', ''), '1188');
+  assert.equal(rules.searchPerks(data, 'future').length, 0);
+  assert(rules.searchPerks(data, 'a').length > 1);
+
+  const elements = {};
+  const element = id => elements[id] || (elements[id] = { value: '', checked: false, addEventListener() {} });
+  const context = vm.createContext({
+    ...rules, data,
+    $: element,
+    plan: rules.decodeShare(data, '?c=' + data.challenges.slice(0, 4).map(c => c.id).join('.') + '&p=110286.1_110290.5_110298.1c3_110301.5'),
+    treeId: '1187', treeSearch: '',
+    mounted: '', rendered: 0,
+    hideTip() {},
+    clearChecklistStore() {}
+  });
+  vm.runInContext(`
+    function clonePlan(p) { return { checked: p.checked.slice(), ranks: { ...p.ranks }, choices: { ...p.choices }, limitToEarned: p.limitToEarned }; }
+    function mountTree() { mounted = treeId; }
+    function render() { rendered++; }
+    function commit(next) { plan = next; }
+  `, context);
+  const section = (start, end) => {
+    const a = source.indexOf(start), b = source.indexOf(end, a);
+    assert(a >= 0 && b > a, 'missing ' + start);
+    return source.slice(a, b);
+  };
+  vm.runInContext(section("    $('limitEarned').onchange", "    $('resetTree').onclick"), context);
+  vm.runInContext(section('    function onTreeSearch', "    function setChallenge"), context);
+  vm.runInContext(section('    function setChallenge', "    $('challengeDetail').addEventListener('change'"), context);
+  vm.runInContext(section("    $('clearSaved').onclick", '    let pressTimer'), context);
+
+  vm.runInContext("onTreeSearch({ target: { value: 'diplomat' } })", context);
+  assert.equal(vm.runInContext('treeId', context), '1189');
+  assert.equal(context.mounted, '1189');
+  assert.equal(element('treeSearchMobile').value, 'diplomat');
+
+  const original = vm.runInContext('JSON.stringify([plan.ranks, plan.choices])', context);
+  assert.equal(vm.runInContext('spentPoints(plan)', context), 12);
+  element('limitEarned').checked = true;
+  element('limitEarned').onchange();
+  let current = vm.runInContext('plan', context);
+  assert.equal(current.limitToEarned, true);
+  assert.equal(JSON.stringify([current.ranks, current.choices]), original);
+  assert.equal(rules.overBudgetText(data, current), "Plan uses 12 points, you've earned 4");
+  assert.equal(rules.canAddRank(data, current, '110313'), false);
+  assert.equal(rules.canAddRank(data, current, '110298', 2), true);
+
+  element('limitEarned').checked = false;
+  element('limitEarned').onchange();
+  current = vm.runInContext('plan', context);
+  assert.equal(JSON.stringify([current.ranks, current.choices]), original);
+  assert.equal(rules.overBudgetText(data, current), '');
+  assert.equal(rules.canAddRank(data, current, '110313'), true);
+
+  element('limitEarned').checked = true;
+  element('limitEarned').onchange();
+  element('clearSaved').onclick();
+  current = vm.runInContext('plan', context);
+  assert.equal(rules.earnedPoints(current), 0);
+  assert.equal(JSON.stringify([current.ranks, current.choices]), original);
+  assert.equal(rules.overBudgetText(data, current), "Plan uses 12 points, you've earned 0");
+
+  assert.equal(rules.canRefundRank(data, current, '110301'), false);
+  assert.equal(rules.canRefundRank(data, current, '110286'), true);
+  current = rules.refundRank(data, current, '110286');
+  assert.equal(rules.spentPoints(current), 11);
+  vm.runInContext('setChallenge(String(data.challenges[0].id), true)', context);
+  vm.runInContext('setChallenge(String(data.challenges[0].id), false)', context);
+  assert.equal(vm.runInContext('spentPoints(plan)', context), 12);
+
+  current = rules.setChecked(data, current, data.challenges.slice(0, 11).map(c => c.id));
+  assert.equal(rules.overBudgetText(data, current), '');
+  assert.equal(rules.canAddRank(data, current, '110313'), false);
+  current = rules.setChecked(data, current, data.challenges.slice(0, 12).map(c => c.id));
+  assert.equal(rules.canAddRank(data, current, '110313'), true);
+
+  // Render the challenge cards to verify completed and incomplete states.
+  const first = String(data.challenges[0].id);
+  const second = String(data.challenges[1].id);
+  context.visibleChallenges = () => data.challenges.slice(0, 2);
+  context.escapeHtml = value => String(value);
+  element('catList').querySelectorAll = () => [];
+  element('catList').querySelector = () => null;
+  context.categoryId = '';
+  context.groupName = '';
+  context.collapsedCats = new Set();
+  vm.runInContext(section('    function renderChallenges', '    function compactTree'), context);
+  for (const checked of [[first], [second], []]) {
+    const sample = rules.setChecked(data, rules.emptyPlan(data), checked);
+    vm.runInContext('plan.checked = ' + JSON.stringify(sample.checked) + '; renderChallenges();', context);
+    const cards = element('challengeDetail').innerHTML.split('<article').slice(1);
+    assert.equal(cards.length, 2);
+    [first, second].forEach((id, i) => {
+      const done = checked.includes(id);
+      assert.equal(cards[i].includes('class="challenge-card done"'), done);
+      assert.equal(cards[i].includes('Completed</span>'), done);
+    });
+  }
+  assert(pageHtml.includes('.challenge-card.done .point-badge{filter:sepia'));
+  assert(pageHtml.includes('.challenge-card:not(.done) .point-badge{filter:grayscale(1);opacity:.35}'));
+  assert(pageHtml.includes('id="overBudget"'));
+  assert(pageHtml.includes('id="treeSearchResults"'));
+}
+
 console.log('legacy data and rules verified');
