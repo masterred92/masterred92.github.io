@@ -27,37 +27,55 @@ main h1{letter-spacing:-.05em;line-height:1.1;margin:8px 0 12px;font-size:clamp(
 .talent-stats strong{display:block;font-size:1.5rem}
 .class-pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .class-pick button[aria-pressed="true"]{background:#B82D32;border-color:#B82D32;color:#fff}
-.tree-grid-wrap,.talent-trees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 32px}
-.talent-tree h2{font-size:1.35rem}
-.tree-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.tree-board{position:relative;margin-top:8px}
+.talent-frame{margin:18px 0 32px;padding:10px;border:2px solid #6d5a32;border-radius:6px;background:linear-gradient(#2a2418,#14110c);box-shadow:inset 0 0 0 1px #1a140c,0 8px 24px #0008}
+.talent-frame-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 8px 10px;color:#f0d78a;font-weight:700}
+.talent-frame-head strong{font-size:1.15rem;letter-spacing:.02em}
+.talent-trees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.talent-tree{position:relative;min-width:0;padding:8px 6px 10px;border:1px solid #3a3120;background-color:#1a140e;background-size:100% 100%;background-position:center top;box-shadow:inset 0 0 40px #000a}
+.talent-tree h2{margin:0;font-size:1.05rem;color:#ffe9a0;text-shadow:0 1px 2px #000,0 0 8px #000}
+.tree-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 6px;margin:-2px -2px 4px;background:#100c08cc;border-radius:3px}
+.tree-points{color:#f0d78a;font-weight:700;font-variant-numeric:tabular-nums}
+.tree-head button{min-height:32px;padding:2px 8px;font-size:.75rem;background:#1a140ccc}
+.tree-board{position:relative;margin-top:4px}
 .tree-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.tree-arrows path{fill:none;stroke:var(--gold);stroke-width:2.5}
-.tree-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(78px,auto));gap:8px;position:relative;z-index:1}
-.talent{position:relative;min-width:0;border:1px solid var(--line);border-radius:8px;background:#17171b;display:flex;flex-direction:column}
-.talent.available{border-color:#8d7344}
-.talent.partial{border-color:var(--gold);background:#241f18}
-.talent.maxed{border-color:var(--gold);background:#2a2418}
-.talent.locked{opacity:.62}
-.talent-add{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;width:100%;min-height:78px;padding:8px 8px 28px;border:0;border-radius:8px;background:transparent;text-align:left;font-weight:650}
-.talent-name{font-size:.72rem;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
-.talent-rank{color:var(--gold);font-variant-numeric:tabular-nums;font-size:.78rem}
-.talent-flag{color:#ffbc9f;font-size:.65rem;font-weight:700}
-.talent-remove{position:absolute;right:4px;bottom:4px;min-height:28px;min-width:28px;padding:0 7px;font-size:1rem;line-height:1}
-.talent-tip{position:fixed;z-index:5;bottom:8px;left:0;right:0;width:calc(100% - 16px);max-width:1152px;max-height:40vh;overflow:auto;margin:auto;padding:10px 16px;box-shadow:0 4px 24px #000;display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+.tree-arrows path{fill:none;stroke-width:4;stroke-linecap:butt}
+.tree-arrows polygon{stroke:#100c08;stroke-width:1;stroke-linejoin:round}
+.talent-frame-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-top:8px;padding:8px;border:1px solid #3a3120;background:#100c08cc;color:#f0d78a;font-size:.85rem;font-variant-numeric:tabular-nums}
+.talent-hint{margin:-24px 0 28px;font-size:.8rem;color:var(--muted)}
+.tree-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(72px,auto));gap:8px;position:relative;z-index:1}
+.talent{position:relative;min-width:0;display:flex;justify-content:center;align-items:flex-start}
+.talent-add{position:relative;display:block;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:4px;background:transparent}
+.talent-icon{display:block;width:44px;height:44px;border-radius:3px;border:2px solid #5b5548;box-shadow:inset 1px 1px 0 #fff6,inset -1px -1px 0 #000a,0 0 0 1px #000;background:#111}
+.talent-rank{position:absolute;right:-4px;bottom:-4px;min-width:22px;padding:0 3px;border:1px solid #000;border-radius:2px;background:#0b0b0d;color:#d8d0b0;font-size:.66rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;text-align:center}
+.talent-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.talent-flag{position:absolute;left:50%;top:50px;transform:translateX(-50%);color:#ffbc9f;font-size:.58rem;font-weight:700;white-space:nowrap}
+.talent.locked .talent-icon{filter:grayscale(1) brightness(.72)}
+.talent.locked .talent-rank{color:#9a9588;border-color:#444}
+.talent.available .talent-icon,.talent.partial .talent-icon{border-color:#1eff00;box-shadow:inset 1px 1px 0 #fff6,inset -1px -1px 0 #000a,0 0 0 1px #0a3a08}
+.talent.available .talent-rank,.talent.partial .talent-rank{color:#1eff00;border-color:#1eff00}
+.talent.maxed .talent-icon{border-color:#ffd100;box-shadow:inset 1px 1px 0 #fff6,inset -1px -1px 0 #000a,0 0 0 1px #5a4800}
+.talent.maxed .talent-rank{color:#ffd100;border-color:#ffd100}
+.talent-tip{position:fixed;z-index:6;width:min(340px,calc(100% - 16px));max-height:70vh;overflow:auto;padding:8px 10px;border:1px solid #8a8a8a;border-radius:4px;background:rgba(5,5,12,.97);color:#fff;box-shadow:0 4px 18px #000;pointer-events:none}
+.talent-tip button{pointer-events:auto}
 .talent-tip:not(.active){display:none}
-.talent-tip p{margin:4px 0}
-#tipText,#tipNote{width:100%;order:1}
-#tipRemove{margin-left:auto;min-height:32px;padding:2px 10px}
-.talent:has(.talent-flag) .talent-add{padding-bottom:40px}
-.talent-add,.talent-remove{scroll-margin-bottom:42vh}
-body:has(.talent-tip.active){padding-bottom:40vh}
-.talent-tip h2{font-size:1.25rem}
+.talent-tip h2{margin:0;font-size:1rem;color:#fff;letter-spacing:0}
+.talent-tip p{margin:3px 0}
+#tipRank{color:#b0b0b0}
+#tipText,#tipNext{color:#ffd100}
+#tipNext strong{display:block;color:#fff;font-weight:700}
+#tipNote{color:#c8c8c8}
+#tipReq{color:#ff2020}
+#tipRemove{margin-top:6px;min-height:32px;padding:2px 10px}
+.talent-add{scroll-margin-bottom:42vh}
 .share-row{display:block;margin:18px 0 28px}
 #shareUrl{margin-top:5px}
-@media(max-width:980px){.talent-trees{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){
+.talent-trees{grid-template-columns:minmax(0,1fr)}
+.talent-tip{left:0!important;right:0!important;top:auto!important;bottom:8px;width:calc(100% - 16px);max-width:1152px;max-height:40vh;margin:auto;pointer-events:auto}
+body:has(.talent-tip.active){padding-bottom:40vh}
+}
 @media(max-width:850px){.talent-stats{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:390px){.tree-grid{gap:5px}.talent-name{font-size:.66rem}.talent-add{padding:6px 5px 26px;min-height:72px}}
+@media(max-width:390px){.tree-grid{gap:6px;grid-template-rows:repeat(7,minmax(62px,auto))}.talent-icon,.talent-add{width:40px;height:40px}.talent-add{min-height:40px}.talent-flag{top:46px}}
 </style>
 </head>
 <body>
@@ -68,7 +86,6 @@ body:has(.talent-tip.active){padding-bottom:40vh}
 <h1>Talent calculator</h1>
 <p class="muted">Plan a level 60 build for any class. The first point is available at level 10, then one point each level, for 51 points at level 60. Each row needs 5 points spent in that tree. A prerequisite needs its full rank.</p>
 <p class="muted">Game build <strong id="build">WoW: Forever 1.60.1.71619</strong>. Interface 16001.</p>
-<p class="muted">Click or tap a talent to add a rank. Right-click, use the minus control, or press Delete to remove a rank. A rank cannot be removed if a later talent would lose its requirement.</p>
 <noscript><p>Enable JavaScript to use the talent calculator. The talent data is stored in <a href="data.json">data.json</a>.</p></noscript>
 <p id="loading" role="status">Loading talent data…</p>
 <div id="app" hidden>
@@ -85,16 +102,23 @@ body:has(.talent-tip.active){padding-bottom:40vh}
 <button type="button" id="resetAll">Reset all talents</button>
 </div>
 <label class="share-row" for="shareUrl">Share link<input id="shareUrl" readonly></label>
-<section class="box talent-tip" id="talentTip" aria-live="polite" role="region" aria-labelledby="tipName" tabindex="0">
+<section class="talent-tip" id="talentTip" aria-live="polite" role="region" aria-labelledby="tipName" tabindex="0">
 <h2 id="tipName">Talent</h2>
-<p class="muted" id="tipRank">Select a talent to read its ranks.</p>
+<p id="tipRank">Select a talent to read its ranks.</p>
 <p id="tipText"></p>
-<p class="muted" id="tipNote" hidden></p>
+<p id="tipNext" hidden></p>
+<p id="tipNote" hidden></p>
+<p id="tipReq" hidden></p>
 <button type="button" id="tipRemove" disabled>Remove rank</button>
 </section>
+<div class="talent-frame">
+<div class="talent-frame-head"><strong id="frameClass">Warrior</strong><span>Points left: <strong id="framePoints">51</strong></span></div>
 <div class="talent-trees" id="trees"></div>
+<div class="talent-frame-foot" id="frameSummary"></div>
 </div>
-<p class="muted">Independent project. MasterRed is unaffiliated with Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries.</p>
+<p class="talent-hint">Click or tap to add a rank. Right-click, or use Remove rank in the details panel, to remove one. Keyboard: Enter or Space adds; Shift+Enter or Delete removes. A rank cannot be removed if a later talent would lose its requirement.</p>
+</div>
+<p class="muted">Independent project. MasterRed is unaffiliated with Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries. Talent icons and artwork are © Blizzard Entertainment.</p>
 </main>
 <footer><div class="wrap"><a href="/#catalogue">All addons</a> &nbsp; · &nbsp; <a href="/professions/">Profession planner</a> &nbsp; · &nbsp; <a href="/legacy/">Legacy Points</a> &nbsp; · &nbsp; Free to use. No account or tracking scripts.</div></footer>
 <script src="talents.js"></script>

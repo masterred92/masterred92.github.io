@@ -383,7 +383,8 @@ if (typeof document !== 'undefined') {
           node.choices.map((entry, i) => '<label><input type="radio" name="talented" data-choice="' + (i + 1) +
             '"> Level ' + entry.startLevel + '</label>').join('') + '</fieldset>' : '';
         const addButton = node.choice ? '' : '<button type="button" data-add="' + node.id + '">Add rank</button>';
-        return '<article class="perk" data-node="' + node.id + '"><div class="perk-head"><h3>' + node.name +
+        const icon = node.icon ? '<img class="perk-icon" src="' + node.icon + '" alt="" width="36" height="36">' : '';
+        return '<article class="perk" data-node="' + node.id + '"><div class="perk-head">' + icon + '<h3>' + node.name +
           '</h3><span data-rank>0 / ' + node.maxRanks + '</span></div><p data-text>' + rankText(node, emptyPlan(data)) +
           '</p><p class="muted" data-lock></p>' + choice +
           '<div class="hero-actions">' + addButton +

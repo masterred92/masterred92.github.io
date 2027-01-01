@@ -578,7 +578,8 @@
             "Your cooking recipes have a 30% chance to create an extra result.",
             "Your cooking recipes have a 40% chance to create an extra result.",
             "Your cooking recipes have a 50% chance to create an extra result."
-          ]
+          ],
+          "icon": "icons/achievement_profession_chefhat.webp"
         },
         {
           "id": "110290",
@@ -595,7 +596,8 @@
             "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 12%.",
             "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 16%.",
             "Increases your chance to gain a skill increase from using any primary, secondary, or class-based tradeskill by 20%."
-          ]
+          ],
+          "icon": "icons/inv_misc_pocketwatch_03.webp"
         },
         {
           "id": "110286",
@@ -609,7 +611,8 @@
           "ranks": [
             "Reduces the gold price of items from all vendors by 5%.",
             "Reduces the gold price of items from all vendors by 10%."
-          ]
+          ],
+          "icon": "icons/inv_misc_coin_06.webp"
         },
         {
           "id": "110284",
@@ -622,7 +625,8 @@
           "col": 4200,
           "ranks": [
             "Increases your skill by 1 in your lowest tradeskill among your Primary and Secondary tradeskills. If you have already reached 300 skill in your two current Primary Tradeskills and all three Secondary Tradeskills, you will gain 2 to 4 of a random Elemental Essence."
-          ]
+          ],
+          "icon": "icons/inv_misc_book_08.webp"
         },
         {
           "id": "110291",
@@ -639,7 +643,8 @@
             "You are 60% more likely to discover Scarce materials from Mining, Herbalism, and Skinning.",
             "You are 80% more likely to discover Scarce materials from Mining, Herbalism, and Skinning.",
             "You are 100% more likely to discover Scarce materials from Mining, Herbalism, and Skinning."
-          ]
+          ],
+          "icon": "icons/inv_misc_bag_18.webp"
         },
         {
           "id": "110292",
@@ -654,7 +659,8 @@
             "You have a 5% chance to receive 100% increased Merchant's Favor when you turn in a crate to the Azeroth Commerce Authority or Durotar Supply and Logistics.",
             "You have a 10% chance to receive 100% increased Merchant's Favor when you turn in a crate to the Azeroth Commerce Authority or Durotar Supply and Logistics.",
             "You have a 15% chance to receive 100% increased Merchant's Favor when you turn in a crate to the Azeroth Commerce Authority or Durotar Supply and Logistics."
-          ]
+          ],
+          "icon": "icons/racial_dwarf_findtreasure.webp"
         },
         {
           "id": "113508",
@@ -690,7 +696,8 @@
           "ranks": [
             "While fishing with a Lure active, you have a 25% chance to catch an extra fish.",
             "While fishing with a Lure active, you have a 50% chance to catch an extra fish."
-          ]
+          ],
+          "icon": "icons/inv_misc_basket_04.webp"
         }
       ]
     },
@@ -710,7 +717,8 @@
           "ranks": [
             "Increases your ability to detect nearby targets with Stealth as if your level were increased by 1. Ineffective in Battlegrounds.",
             "Increases your ability to detect nearby targets with Stealth as if your level were increased by 2. Ineffective in Battlegrounds."
-          ]
+          ],
+          "icon": "../talents/icons/spell_shadow_detectlesserinvisibility.webp"
         },
         {
           "id": "110301",
@@ -727,7 +735,8 @@
             "Your rested experience accumulates 12% faster and your rested experience cap is increased by 12%.",
             "Your rested experience accumulates 16% faster and your rested experience cap is increased by 16%.",
             "Your rested experience accumulates 20% faster and your rested experience cap is increased by 20%."
-          ]
+          ],
+          "icon": "../talents/icons/spell_nature_sleep.webp"
         },
         {
           "id": "110298",
@@ -766,7 +775,8 @@
               "text": "You gain talent points every level starting at level 5 instead of starting at level 10, but you still may not have more than 51 total talent points."
             }
           ],
-          "text": "Choose one starting level for talent points. This is one perk with five choices."
+          "text": "Choose one starting level for talent points. This is one perk with five choices.",
+          "icon": "../talents/icons/ability_marksmanship.webp"
         },
         {
           "id": "113511",
@@ -805,7 +815,8 @@
             "You gain 3% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds.",
             "You gain 4% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds.",
             "You gain 5% of your maximum Health and Mana over 10 sec each time you deliver the killing blow to a non-trivial enemy. Ineffective in dungeons, raids, and battlegrounds."
-          ]
+          ],
+          "icon": "icons/ability_hunter_huntervswild.webp"
         },
         {
           "id": "110304",
@@ -820,7 +831,8 @@
             "Reduces your cooldown on adding Camp features by 8%.",
             "Reduces your cooldown on adding Camp features by 17%.",
             "Reduces your cooldown on adding Camp features by 25%."
-          ]
+          ],
+          "icon": "icons/inv_fishingchair.webp"
         },
         {
           "id": "110300",
@@ -833,7 +845,8 @@
           "col": 4200,
           "ranks": [
             "You receive a 50% discount on all flight paths, and your flight path mount flies 20% faster."
-          ]
+          ],
+          "icon": "icons/achievement_guild_ridelikethewind.webp"
         },
         {
           "id": "110303",
@@ -847,7 +860,8 @@
           "ranks": [
             "Reduces the duration of the Recently Bandaged effect by 5 sec when you use a bandage. Ineffective in dungeons, raids, and battlegrounds.",
             "Reduces the duration of the Recently Bandaged effect by 10 sec when you use a bandage. Ineffective in dungeons, raids, and battlegrounds."
-          ]
+          ],
+          "icon": "icons/inv_misc_bandage_05.webp"
         }
       ]
     },
@@ -870,7 +884,8 @@
             "Increases Honor Points gained by 6%.",
             "Increases Honor Points gained by 8%.",
             "Increases Honor Points gained by 10%."
-          ]
+          ],
+          "icon": "icons/achievement_bg_winwsg.webp"
         },
         {
           "id": "110313",
@@ -885,7 +900,8 @@
             "Increases the duration of beneficial effects from eating food by 33%.",
             "Increases the duration of beneficial effects from eating food by 67%.",
             "Increases the duration of beneficial effects from eating food by 100%."
-          ]
+          ],
+          "icon": "icons/inv_misc_food_64.webp"
         },
         {
           "id": "110316",
@@ -899,7 +915,8 @@
           "ranks": [
             "Your class abilities which grant long-duration stat or attribute benefits to all party or raid members last 50% longer, and the benefits you gain from resting at a camp last 50% longer.",
             "Your class abilities which grant long-duration stat or attribute benefits to all party or raid members last 100% longer, and the benefits you gain from resting at a camp last 100% longer."
-          ]
+          ],
+          "icon": "icons/spell_misc_emotionhappy.webp"
         },
         {
           "id": "113513",
@@ -935,7 +952,8 @@
           "ranks": [
             "Increases movement speed while dead by 5% and your helpful spells and abilities cost no resources for 1 min after being resurrected or until you enter combat.",
             "Increases movement speed while dead by 10% and your helpful spells and abilities cost no resources for 2 min after being resurrected or until you enter combat."
-          ]
+          ],
+          "icon": "icons/spell_shadow_deadofnight.webp"
         },
         {
           "id": "110309",
@@ -948,7 +966,8 @@
           "col": 4200,
           "ranks": [
             "Your class abilities no longer require reagents purchaseable from vendors."
-          ]
+          ],
+          "icon": "icons/inv_misc_candle_02.webp"
         },
         {
           "id": "110318",
@@ -965,7 +984,8 @@
             "You take 24% less durability loss when you die.",
             "You take 32% less durability loss when you die.",
             "You take 40% less durability loss when you die."
-          ]
+          ],
+          "icon": "icons/inv_misc_armorkit_17.webp"
         },
         {
           "id": "110314",
@@ -982,7 +1002,8 @@
             "Increases your reputation gains by 6%.",
             "Increases your reputation gains by 8%.",
             "Increases your reputation gains by 10%."
-          ]
+          ],
+          "icon": "icons/inv_scroll_03.webp"
         }
       ]
     }

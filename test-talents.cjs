@@ -29,9 +29,11 @@ const byId = new Map(talents.map(t => [t.id, t]));
 for (const cls of data.classes) {
   assert.equal(cls.trees.length, 3);
   for (const tree of cls.trees) {
+    assert(tree.background && fs.existsSync('talents/backgrounds/' + tree.background), tree.name + ' missing background');
     const cells = new Set();
     for (const talent of tree.talents) {
       assert(talent.name);
+      assert(talent.icon && fs.existsSync('talents/icons/' + talent.icon), talent.name + ' missing icon');
       assert(talent.row >= 0 && talent.row <= 6);
       assert(talent.col >= 0 && talent.col <= 3);
       const cell = talent.row + ':' + talent.col;
@@ -175,7 +177,11 @@ for (const loc of locs) {
 }
 assert(workflow.includes('talents/data.json'));
 assert(workflow.includes('talents/talents.js'));
+assert(workflow.includes('talents/icons/'));
+assert(workflow.includes('talents/backgrounds/'));
 assert(fs.statSync('talents/data.json').size < 220000);
+assert.equal(fs.readdirSync('talents/icons').filter(name => name.endsWith('.webp')).length, 366);
+assert.equal(fs.readdirSync('talents/backgrounds').filter(name => name.endsWith('.webp')).length, 27);
 
 console.log('talent data and rules verified');
 console.log('data.json bytes', fs.statSync('talents/data.json').size);
